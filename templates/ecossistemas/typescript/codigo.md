@@ -1,0 +1,166 @@
+# Regras de Código · TypeScript
+
+Complementa os princípios universais para projetos e pacotes escritos em TypeScript. Quando uma regra daqui endurece uma regra universal (como a proibição estrita de comentários), ela a **substitui** no projeto destino.
+
+---
+
+### TS-01 · Tipagem estrita sem escapes silenciosos
+
+Mantenha a verificação de tipos no modo estrito e proíba escapes que desligam ou contornam o verificador de tipos para mascarar incompatibilidades reais.
+
+- **Quando se aplica:** todo código autoral do projeto, incluindo testes e arquivos de configuração.
+- **Como aplicar:**
+  - Ative as opções rígidas no `tsconfig.json`:
+    - `strict: true`
+    - `noUncheckedIndexedAccess: true`
+  - Escapes proibidos no código:
+    - tipo `any` explícito ou implícito;
+    - diretivas de silenciamento (`@ts-ignore`, `@ts-nocheck`);
+    - `@ts-expect-error` sem justificativa concreta de bug externo em biblioteca;
+    - conversões forçadas com `as` para contornar tipos incompatíveis.
+- **Exceções:**
+  - Estreitamento de tipo após validação real em tempo de execução (como parsing via Zod ou *type guard* verificado).
+  - Uso de `as const` para inferência de tipos literais.
+- **Verificação:** checagem de tipos e regras do `typescript-eslint`.
+
+> **Por quê:** escapes de tipo anulam a principal barreira estática contra defeitos em tempo de execução e escondem quebras durante refatorações.
+
+---
+
+### TS-02 · Configurações em TypeScript por padrão
+
+Todo arquivo de configuração executável usa extensão TypeScript. É proibido criar configurações em JavaScript para ferramentas cuja versão instalada suporta TypeScript.
+
+- **Quando se aplica:**
+  - Configurações de qualidade e testes:
+    - `eslint.config.ts`
+    - `prettier.config.ts`
+    - `vitest.config.ts`
+    - `knip.ts`
+  - Configurações de framework e bundler suportadas:
+    - `next.config.ts`
+    - `app.config.ts`
+    - `metro.config.ts` (nas versões de SDK que oferecem suporte nativo)
+- **Exceções:**
+  - Ferramentas cuja documentação oficial da versão instalada exige formato estático ou não suporta TypeScript:
+    - arquivos JSON puros (`tsconfig.json`, `turbo.json`, `nest-cli.json`, `biome.json`);
+    - configurações JavaScript obrigatórias (como `babel.config.js`, quando necessário).
+  - Quando uma ferramenta aceitar apenas JavaScript, prefira `.mjs` sobre `.js`, salvo se exigir CommonJS.
+- **Verificação:** checagem estática de extensões de configuração e revisão independente.
+
+> **Por quê:** agentes costumam criar arquivos JavaScript por hábito antigo, perdendo validação de tipos, autocomplete e consistência no ecossistema TypeScript.
+
+---
+
+### TS-03 · Exportação padrão por constante tipada em configurações
+
+Em arquivos de configuração e módulos de regras customizadas, a exportação padrão sempre referencia uma constante previamente declarada e tipada — nunca um objeto literal ou chamada direta na instrução de exportação.
+
+- **Quando se aplica:** arquivos de configuração na raiz ou em pacotes e módulos locais de regras de lint.
+- **Verificação:** checagem de tipos e revisão independente.
+
+> **Por quê:** dar nome e tipo explícito à constante garante verificação estática completa das opções da ferramenta e padroniza todas as configurações.
+
+```ts
+import type { KnipConfig } from 'knip';
+
+const config: KnipConfig = {
+  entry: ['src/main.ts'],
+  project: ['src/**/*.ts'],
+};
+
+export default config;
+```
+
+---
+
+### TS-04 · Imports por alias ou nome de pacote
+
+Importações internas usam o alias configurado no aplicativo ou o nome oficial do pacote interno no workspace. Caminhos relativos profundos subindo diretórios são proibidos.
+
+- **Quando se aplica:**
+  - Importações e reexportações estáticas (`import`, `export ... from`);
+  - Carregamentos dinâmicos (`import()`).
+- **Como aplicar:**
+  - **Preferir:** alias local (ex.: `@/features/auth`) ou nome do pacote interno (ex.: `@repo/contracts`).
+  - **Evitar:** cadeias relativas subindo níveis (ex.: `../../../shared/utils`).
+- **Exceções:**
+  - Pacotes externos (sempre importados pelo nome oficial do pacote).
+  - Imports relativos de arquivo irmão na mesma pasta imediata (`./...`) quando a convenção idiomática do framework exigir (como arquivos de um mesmo módulo NestJS ou entradas relativas de build).
+- **Verificação:** regra do ESLint e checagem de tipos.
+
+> **Por quê:** aliases mantêm caminhos previsíveis e impedem que reorganizar pastas quebre cadeias frágeis de caminhos relativos.
+
+---
+
+### TS-05 · Ordem alfabética em elementos sem ordem semântica
+
+Ordene alfabeticamente todo elemento cuja posição não altera o comportamento nem o significado da lógica.
+
+- **Quando se aplica:**
+  - Blocos de importação e exportação (pacotes externos antes de pacotes internos do workspace e aliases locais).
+  - Propriedades de objetos, tipos, interfaces, chaves de configuração, membros de uniões e listas independentes.
+- **Exceções:**
+  - Ordem de execução ou dependência de inicialização entre constantes.
+  - Precedência funcional (middlewares, filtros, cascatas de estilo).
+  - Ordem de exibição ao usuário (campos de formulário, colunas de tabela, itens de menu).
+  - Ordem determinada por ferramenta oficial (como ordenação de classes do Tailwind).
+- **Verificação:** ESLint com Perfectionist alfabético e revisão independente.
+
+> **Por quê:** uma ordem única elimina escolhas arbitrárias, acelera a leitura e reduz ruído desnecessário nos diffs.
+
+---
+
+### TS-06 · Zero comentários no código
+
+Não escreva comentários de nenhum tipo em código autoral. Esta regra substitui `U-05` ao adotar a camada TypeScript.
+
+- **Quando se aplica:**
+  - Comentários de linha e de bloco;
+  - Blocos de documentação no código (JSDoc);
+  - Código antigo deixado comentado.
+- **Exceções:**
+  - Diretivas estritamente exigidas por ferramenta ou compilador quando não houver alternativa via configuração, sem jamais suprimir regras de qualidade.
+- **Verificação:** regra customizada do ESLint e revisão independente.
+
+> **Por quê:** nomes expressivos, tipos precisos e funções pequenas explicam o código sem gerar texto paralelo que envelhece e mente.
+
+---
+
+### TS-07 · Arquivos em kebab-case e separação clara de idiomas
+
+Arquivos e pastas autorais usam exclusivamente letras minúsculas separadas por hífen. O idioma de cada artefato segue estritamente o seu público-alvo.
+
+- **Como aplicar:**
+  - **Nomes de arquivos e pastas:** formato `kebab-case`.
+  - **Identificadores no código** (variáveis, funções, classes, tipos, chaves e rotas técnicas): inglês.
+  - **Documentação e textos exibidos ao usuário:** português do Brasil.
+- **Exceções:**
+  - Nomes impostos por ferramenta, framework ou contrato externo (como `README.md`, `AGENTS.md`, `Dockerfile` ou chaves de APIs de terceiros).
+- **Verificação:** regra de nomenclatura no linter e revisão independente.
+
+> **Por quê:** `kebab-case` evita conflitos entre sistemas de arquivos com sensibilidade diferente a maiúsculas, e um idioma por destino impede vocabulário misturado.
+
+---
+
+### TS-08 · Contratos e validação com Zod como fonte única
+
+Quando Zod for adotado no projeto, valide entradas externas com schemas Zod e derive todos os tipos estáticos diretamente desses schemas — nunca reescreva manualmente uma interface que espelha um schema existente.
+
+- **Como aplicar:**
+  - **Derivação de tipos:** use os utilitários de inferência e composição do Zod (`z.infer`, `z.input`, `z.output`, `pick`, `omit`, `extend`).
+  - **APIs da versão instalada:** consulte a documentação da versão em uso; no Zod v4, prefira formatos de topo, o parâmetro unificado de erro e os formatadores dedicados em vez de APIs legadas.
+- **Verificação:** checagem de tipos e revisão independente.
+
+> **Por quê:** um único schema valida em tempo de execução e gera o tipo estático, eliminando divergências silenciosas entre validação e tipagem.
+
+```ts
+import { z } from 'zod';
+
+export const createAccountSchema = z.object({
+  email: z.email({ error: 'Informe um e-mail válido.' }),
+  name: z.string().min(2, { error: 'Informe pelo menos 2 caracteres.' }),
+});
+
+export type CreateAccountInput = z.infer<typeof createAccountSchema>;
+```
