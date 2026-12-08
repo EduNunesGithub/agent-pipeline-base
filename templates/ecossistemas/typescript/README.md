@@ -12,7 +12,7 @@ Camada base para qualquer projeto ou pacote escrito em TypeScript. Concentra tip
 Configure na adoção para que o máximo possível vire erro automático, liberando contexto dos agentes (e podando do texto o que ficar 100% garantido por ferramenta):
 
 - **Tipos:** compilação em modo estrito sem emissão, com checagem de acesso indexado ativada.
-- **Lint e ordem alfabética:** ESLint tipado com projeto automático, Perfectionist alfabético e configurações oficiais recomendadas das tecnologias adotadas.
+- **Lint e ordem alfabética:** ESLint tipado com projeto automático, Perfectionist alfabético, bloqueio de imports relativos e configurações oficiais recomendadas das tecnologias adotadas.
 - **Formatação:** Prettier configurado em TypeScript.
 - **Código morto e dependências órfãs:** Knip configurado em TypeScript.
 - **Testes unitários:** Vitest configurado em TypeScript.

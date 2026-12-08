@@ -74,22 +74,22 @@ export default config;
 
 ---
 
-### TS-04 · Imports por alias ou nome de pacote
+### TS-04 · Imports obrigatórios por alias sem caminhos relativos
 
-Importações internas usam o alias configurado no aplicativo ou o nome oficial do pacote interno no workspace. Caminhos relativos profundos subindo diretórios são proibidos.
+Toda importação interna usa obrigatoriamente o alias configurado no aplicativo ou o nome oficial do pacote interno no workspace. Qualquer importação relativa (`./` ou `../`) é estritamente proibida.
 
 - **Quando se aplica:**
   - Importações e reexportações estáticas (`import`, `export ... from`);
+  - Importações e reexportações somente de tipo (`import type`, `export type ... from`);
   - Carregamentos dinâmicos (`import()`).
 - **Como aplicar:**
-  - **Preferir:** alias local (ex.: `@/features/auth`) ou nome do pacote interno (ex.: `@repo/contracts`).
-  - **Evitar:** cadeias relativas subindo níveis (ex.: `../../../shared/utils`).
+  - **Obrigatório:** alias local configurado no `tsconfig.json` (ex.: `@/features/auth`, `@/modules/billing/billing.service`) ou nome oficial do pacote interno no workspace (ex.: `@repo/contracts`).
+  - **Proibido:** qualquer caminho relativo, tanto subindo diretórios (`../...`) quanto referenciando arquivos na mesma pasta ou em subpastas (`./...`).
 - **Exceções:**
   - Pacotes externos (sempre importados pelo nome oficial do pacote).
-  - Imports relativos de arquivo irmão na mesma pasta imediata (`./...`) quando a convenção idiomática do framework exigir (como arquivos de um mesmo módulo NestJS ou entradas relativas de build).
-- **Verificação:** regra do ESLint e checagem de tipos.
+- **Verificação:** regra do ESLint bloqueando caminhos relativos (`./*` e `../*`) e checagem de tipos.
 
-> **Por quê:** aliases mantêm caminhos previsíveis e impedem que reorganizar pastas quebre cadeias frágeis de caminhos relativos.
+> **Por quê:** aliases obrigatórios eliminam caminhos frágeis, tornam a origem de cada módulo inequívoca e permitem reorganizar pastas sem reescrever imports.
 
 ---
 
