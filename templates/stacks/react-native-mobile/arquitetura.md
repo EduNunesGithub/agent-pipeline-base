@@ -168,3 +168,25 @@ Todo dado recebido por canais externos do dispositivo ou recuperado do armazenam
 - **Verificação:** testes com entradas malformadas e revisão independente.
 
 > **Por quê:** links externos e dados persistidos por versões antigas do aplicativo são fronteiras não confiáveis e causam crashes após atualizações.
+
+---
+
+### MOB-08 · Condicionais e marcação visual inline no JSX
+
+Mantenha verificações condicionais de exibição e blocos de marcação diretamente inline no JSX onde produzem efeito, em vez de espalhar variáveis locais de fragmentos JSX, funções auxiliares de renderização ou flags descartáveis antes do `return`.
+
+- **Como aplicar:**
+  - **Preferir:**
+    - renderização condicional inline com ternário explícito (`cond ? <Elemento /> : null`) no ponto exato de uso;
+    - extração para subcomponente próprio em subpasta aninhada (`<componente>/<subcomponente>/index.tsx`, conforme `MOB-01`) quando a ramificação visual crescer, exigir `switch` entre múltiplos estados ou produzir ternários aninhados.
+  - **Evitar:**
+    - variáveis locais guardando marcação JSX para uso pontual antes do `return` (como `const footer = <Button ... />` ou `const iconNode = ...`);
+    - funções internas de renderização dentro do componente (como `renderStatus()` ou `renderHeader()`);
+    - flags booleanas ou ternários de visualização usados uma única vez antes do `return` apenas para renomear uma condição simples;
+    - curto-circuito com valores não booleanos no JSX (`count && <Text />` ou `subtitle && <Text />`), pois renderizar `0` ou texto cru fora de `<Text>` causa erro em tempo de execução no React Native.
+- **Exceções:**
+  - Retornos antecipados de guarda no topo do componente (como redirecionamento ou estado vazio/carregamento da tela inteira).
+  - Condição composta ou valor derivado reutilizado em múltiplos pontos do mesmo componente (por exemplo, `isSelected` aplicado em acessibilidade, ícone e estilo), quando repetir a expressão prejudicaria a leitura.
+- **Verificação:** revisão independente.
+
+> **Por quê:** manter cada condição colada ao elemento que ela controla permite entender de imediato por que um trecho aparece, muda ou desaparece — sem precisar saltar entre variáveis soltas no topo do componente para juntar as peças.

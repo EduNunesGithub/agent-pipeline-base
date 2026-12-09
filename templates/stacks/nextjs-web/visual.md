@@ -77,14 +77,32 @@ Defina tamanhos, alturas de linha e pesos tipográficos na fonte global de estil
 
 ### VIS-07 · Classes Tailwind inline compostas com `twMerge`
 
-Mantenha as classes utilitárias inline no próprio elemento seguindo a ordem oficial do Tailwind, e combine classes dinâmicas exclusivamente com o utilitário de mesclagem da biblioteca.
+Mantenha as classes utilitárias inline no próprio elemento seguindo a ordem oficial do Tailwind e combine classes condicionais ou recebidas por prop exclusivamente com `tailwind-merge` (`twMerge`).
 
 - **Como aplicar:**
-  - **Preferir:** `twMerge` diretamente no `className` (ex.: `twMerge('flex gap-4', isActive && 'bg-primary', className)`).
-  - **Evitar:** concatenação manual com template literals, operador `+` ou `.join()`.
+  - **Preferir:** `twMerge` inline no `className`, sempre com nomes completos de classe nos ramos condicionais.
+  - **Evitar:**
+    - constantes ou mapas de classes Tailwind declarados antes do componente e variáveis locais intermediárias de `className` antes do `return`;
+    - concatenação manual com template literals, operador `+` ou `.join()`;
+    - montagem dinâmica de nomes parciais de classe (como `` `bg-${color}` ``), que impede o scanner estático do Tailwind de gerar o estilo.
+  - **Tokens customizados no Tailwind v4:** quando o tema em CSS declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens e registre-a no plugin de ordenação Tailwind, se ativo.
+- **Exceções:**
+  - Quando um primitivo de design system combinar múltiplas dimensões simultâneas de variantes a ponto de comprometer a leitura inline, avalie com o humano uma estratégia dedicada de variantes (`WEB-B01`) em vez de espalhar constantes soltas.
 - **Verificação:** plugin oficial de ordenação Tailwind e revisão independente.
 
-> **Por quê:** preserva autocomplete, mantém a aparência visível junto ao elemento e resolve conflitos de utilidades de forma previsível.
+> **Por quê:** preserva localidade visual junto ao elemento, autocomplete da IDE, ordenação automática e resolução previsível de conflitos entre utilidades.
+
+```tsx
+<button
+  className={twMerge(
+    'flex items-center justify-center gap-2 rounded-lg px-4 py-2',
+    variant === 'primary' && 'bg-primary text-primary-foreground',
+    variant === 'secondary' && 'border border-border bg-surface text-foreground',
+    isDisabled && 'opacity-50',
+    className,
+  )}
+/>
+```
 
 ---
 

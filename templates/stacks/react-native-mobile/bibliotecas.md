@@ -5,7 +5,7 @@ Matriz de referência para aplicativos mobile. Reavalie contra a versão atual d
 | Necessidade | Bibliotecas preferenciais |
 | :--- | :--- |
 | Aplicação e navegação | Expo (New Architecture), React Native, Expo Router e TypeScript |
-| Estilização | **Definir na sondagem:** `StyleSheet` tipado / `react-native-unistyles` **ou** `Uniwind` / `NativeWind` |
+| Estilização | **Definir na sondagem:** `StyleSheet` tipado / `react-native-unistyles` **ou** `Uniwind` / `NativeWind` com `tailwind-merge` |
 | Animações e gestos | `react-native-reanimated` e `react-native-gesture-handler` |
 | Listas performáticas | `@shopify/flash-list` (ou `@legendapp/list`, conforme benchmark e SDK atual) |
 | Ícones | `lucide-react-native` (ou biblioteca vetorial acordada na sondagem) |
