@@ -8,13 +8,13 @@ Componha sempre com `nucleo/` e `templates/ecossistemas/typescript/` (além de `
 
 - `bibliotecas.md`: matriz de bibliotecas preferenciais e regras de adoção sob demanda (`WEB-B01` a `WEB-B03`).
 - `nextjs.md`: fronteira servidor/cliente, isolamento de código de servidor, cache explícito e defesa de entradas (`NXT-01` a `NXT-05`).
-- `react.md`: uma unidade por pasta (com árvore visual de referência), lógica fora da interface, estado mínimo e hooks (`RCT-01` a `RCT-05`).
+- `react.md`: features e `shared/` com subpastas canônicas e uma unidade por pasta (com árvore visual de referência), lógica fora da interface, estado mínimo e hooks (`RCT-01` a `RCT-05`).
 - `tanstack.md`: TanStack Query, Form, Table e uso criterioso do ecossistema (`TSK-01` a `TSK-04`).
 - `visual.md`: Base UI, Motion, Tailwind com `twMerge`, escalas visuais, tipografia e acessibilidade (`VIS-01` a `VIS-09`).
 
 ## Organização idiomática
 
-Rotas e arquivos especiais do Next.js vivem em `src/app/` de forma fina. Componentes, hooks, lógica e módulos de domínio seguem a regra de uma unidade por pasta — a árvore visual completa de referência está dentro de `react.md › RCT-01` para ser carregada diretamente no projeto destino.
+Rotas e arquivos especiais do Next.js vivem em `src/app/` de forma fina. Cada domínio mora em `features/<dominio>/` e o código reutilizável em `shared/`, ambos organizados em subpastas canônicas por papel com uma unidade por pasta (`<unidade>/index.ts(x)` e teste colado) — a árvore visual completa de referência está dentro de `react.md › RCT-01` para ser carregada diretamente no projeto destino.
 
 ## Pontos para reavaliar na sondagem de adoção
 

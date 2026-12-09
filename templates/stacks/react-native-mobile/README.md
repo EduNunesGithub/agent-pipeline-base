@@ -7,13 +7,13 @@ Componha sempre com `nucleo/` e `templates/ecossistemas/typescript/` (além de `
 ## Arquivos deste template
 
 - `bibliotecas.md`: matriz de bibliotecas mobile (com biblioteca de estilização em aberto para sondagem) e regras de adoção (`MOB-B01` a `MOB-B03`).
-- `arquitetura.md`: Expo Router fino em `app/`, features e componentes com árvore visual de referência, hooks de efeito, listas virtualizadas, SafeArea/teclado, configs em TypeScript e segurança local (`MOB-01` a `MOB-07`).
+- `arquitetura.md`: Expo Router fino em `app/`, features e `shared/` com subpastas canônicas e uma unidade por pasta (com árvore visual de referência), hooks de efeito, listas virtualizadas, SafeArea/teclado, configs em TypeScript e segurança local (`MOB-01` a `MOB-07`).
 - `dados.md`: TanStack Query integrado ao ciclo mobile, fábrica de queries, TanStack Form com Zod e validação de contratos (`MOB-D01` a `MOB-D04`).
 - `visual.md`: tokens e escalas visuais, acessibilidade nativa, estado nunca só por cor, texto em português, animações nativas e consistência de estilo (`MOB-V01` a `MOB-V05`).
 
 ## Organização idiomática
 
-Rotas do Expo Router vivem em `src/app/` (ou `app/`) de forma fina. Cada domínio mora em `features/<dominio>/` separando telas, componentes (sempre em pasta própria `<componente>/index.tsx` com teste colado), hooks e lógica pura de domínio — a árvore visual completa de referência está em `arquitetura.md › MOB-01` para ser carregada diretamente no projeto destino.
+Rotas do Expo Router vivem em `src/app/` de forma fina. Cada domínio mora em `features/<dominio>/` e o código reutilizável em `shared/`, ambos organizados em subpastas canônicas por papel com uma unidade por pasta (`<unidade>/index.ts(x)` e teste colado) — a árvore visual completa de referência está em `arquitetura.md › MOB-01` para ser carregada diretamente no projeto destino.
 
 ## Pontos para reavaliar na sondagem de adoção
 
