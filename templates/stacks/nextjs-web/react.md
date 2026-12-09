@@ -6,47 +6,85 @@ Define organização idiomática de componentes, extração de lógica e control
 
 ### RCT-01 · Uma unidade por pasta e um componente por arquivo
 
-Cada unidade autoral mora em pasta própria contendo apenas o arquivo de entrada e o respectivo teste, e cada arquivo de interface define no máximo um componente React.
+Fora das rotas finas do Next.js em `src/app/`, todo código autoral organiza-se por papel em subpastas canônicas de domínio ou compartilhadas, com cada unidade em pasta própria contendo apenas sua entrada e teste colado, e no máximo um componente React por arquivo.
 
 - **Quando se aplica:**
-  - Componentes, hooks, contextos, utilitários, schemas e módulos autorais fora das convenções fixas de roteamento do Next.js.
-  - Pastas agrupadoras por domínio (contendo apenas subpastas) são permitidas.
+  - Componentes, hooks, contextos, regras de domínio, queries, Server Actions, utilitários, clientes, schemas e módulos autorais fora das convenções fixas de roteamento do Next.js.
 - **Como aplicar:**
-  - **Arquivos permitidos diretamente na pasta da unidade:**
-    - entrada da unidade: `index.tsx` (quando houver JSX) ou `index.ts`;
-    - teste colado: `index.test.tsx` ou `index.test.ts`.
-  - **Localização e promoção:** toda subunidade nasce em subpasta dentro de quem a consome e só sobe para a camada compartilhada no segundo uso real.
+  - **Camada de rotas (`src/app/`):** mantenha exclusivamente rotas e arquivos especiais do Next.js (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `route.ts`), compondo componentes e dados dos domínios sem concentrar regra de negócio.
+  - **Camada de domínio (`src/features/<dominio>/`):** crie apenas as subpastas canônicas que o domínio realmente usar:
+    - `components/`: componentes visuais do domínio (Server e Client Components).
+    - `hooks/`: hooks customizados do domínio (efeitos, assinaturas externas, estado coordenado e hooks de cliente).
+    - `contexts/`: contextos React exclusivos do domínio, cada um encapsulando `createContext` (privado), o `<Nome>Provider` e o hook fino de acesso (`use<Nome>`).
+    - `domain/`: lógica pura testável sem renderizar (regras de negócio, cálculos, formatações, validações e schemas locais).
+    - `queries/`: fábricas `queryOptions` (`TSK-02`) e leituras de dados do domínio (marcando com `server-only` o que for exclusivo de servidor, `NXT-02`).
+    - `actions/`: Server Actions de mutação do domínio (`NXT-05`), quando a aplicação usar mutações de servidor.
+  - **Camada compartilhada (`src/shared/`):** promova código para `shared/` apenas a partir do segundo uso real entre domínios ou para infraestrutura global da aplicação, usando exclusivamente subpastas canônicas por papel:
+    - `ui/`: primitivos e componentes base de interface (design system).
+    - `hooks/`: hooks compartilhados ou globais de cliente (nunca deixe hooks dentro de `utils/` ou `lib/`).
+    - `contexts/`: contextos globais e composição de providers cliente (como `app-providers/`).
+    - `utils/`: funções puras utilitárias sem I/O (formatação, datas e helpers genéricos).
+    - `lib/`: clientes, adaptadores e integrações de infraestrutura ou bibliotecas (HTTP, `QueryClient`, banco/auth quando full-stack, com `server-only` nos módulos de servidor).
+    - `schemas/`: schemas Zod reutilizados entre múltiplos domínios do aplicativo fora de `@repo/contracts`.
+    - `env/`: leitura e validação centralizada de variáveis de ambiente (`U-03`).
+  - **Uma unidade por pasta e um componente por arquivo:**
+    - Dentro das subpastas canônicas, cada unidade autoral mora em pasta própria (`<unidade>/`), sem arquivos soltos diretamente na pasta agrupadora.
+    - Arquivos permitidos na pasta da unidade: `index.tsx` (quando houver JSX) ou `index.ts` e o teste colado (`index.test.tsx` ou `index.test.ts`).
+    - Cada arquivo de interface define no máximo um componente React exportado.
+    - Subcomponentes exclusivos de um único componente nascem em subpasta aninhada do pai (`<componente>/<subcomponente>/index.tsx`) e só sobem para `components/` ou `shared/ui/` no segundo uso real.
 - **Exceções:**
-  - Arquivos cujo nome e local são impostos pelo framework ou ferramenta (como rotas em `src/app/` e configurações na raiz).
+  - Arquivos cujo nome e local são impostos pelo framework ou ferramenta (rotas em `src/app/`, estilos globais e configurações na raiz).
+  - Recursos estáticos de dados (como JSON embutido) e dublês/fixtures auxiliares de teste em `testing/`.
 - **Verificação:** regra de estrutura/lint (quando configurada) e revisão independente.
 
-> **Por quê:** cada unidade ganha endereço previsível, implementação e teste evoluem juntos e a hierarquia entre componentes fica visível na árvore de pastas.
+> **Por quê:** combinar features por domínio com subpastas canônicas por papel e uma unidade por pasta dá endereço previsível a cada artefato, impede que agentes espalhem hooks, contextos e utilitários em locais arbitrários e mantém implementação, subcomponentes e testes sempre coesos.
 
 ```text
 src/
-├── app/                              # Rotas finas do Next.js (`page.tsx`, `layout.tsx`, `error.tsx`)
+├── app/                                 # Apenas rotas e layouts do Next.js (`page.tsx`, `layout.tsx`, `error.tsx`)
 ├── features/
 │   └── billing/
-│       ├── invoice-summary/
-│       │   ├── index.tsx             # Componente principal
-│       │   ├── index.test.tsx
-│       │   ├── format-total/         # Lógica pura local
-│       │   │   ├── index.ts
-│       │   │   └── index.test.ts
-│       │   └── invoice-badge/        # Subcomponente exclusivo do pai
+│       ├── components/
+│       │   └── invoice-summary/
+│       │       ├── index.tsx
+│       │       ├── index.test.tsx
+│       │       └── invoice-badge/       # Subcomponente exclusivo do pai
+│       │           ├── index.tsx
+│       │           └── index.test.tsx
+│       ├── hooks/
+│       │   └── use-invoice-filters/
+│       │       ├── index.ts
+│       │       └── index.test.ts
+│       ├── contexts/
+│       │   └── billing-draft/           # createContext privado + Provider + useBillingDraft
 │       │       ├── index.tsx
 │       │       └── index.test.tsx
-│       └── queries/
-│           └── invoice-query/
-│               └── index.ts
-└── shared/                           # Apenas o que tem 2+ consumidores reais (ui, env, lib, schemas)
+│       ├── domain/
+│       │   └── format-total/
+│       │       ├── index.ts
+│       │       └── index.test.ts
+│       ├── queries/
+│       │   └── invoice-queries/
+│       │       └── index.ts
+│       └── actions/                     # Quando o app usar Server Actions
+│           └── update-invoice/
+│               ├── index.ts
+│               └── index.test.ts
+└── shared/                              # Apenas 2+ consumidores ou infra global
+    ├── ui/                              # Design system (`button/index.tsx`, ...)
+    ├── hooks/                           # Hooks globais (`use-media-query/index.ts`, ...)
+    ├── contexts/                        # Providers globais (`app-providers/index.tsx`, ...)
+    ├── utils/                           # Funções puras sem I/O (`format-currency/index.ts`, ...)
+    ├── lib/                             # Clientes e adaptadores (`http-client/index.ts`, ...)
+    ├── schemas/                         # Schemas Zod compartilhados no app
+    └── env/                             # Validação de variáveis de ambiente
 ```
 
 ---
 
 ### RCT-02 · Lógica fora de arquivos de interface
 
-Arquivos de interface apenas compõem marcação e conectam eventos e estados. Toda lógica que pode ser testada sem renderizar a interface deve ser extraída para uma unidade pura própria com teste unitário.
+Arquivos de interface apenas compõem marcação e conectam eventos e estados. Toda lógica que pode ser testada sem renderizar a interface deve ser extraída para uma unidade pura própria em `domain/` (ou `shared/utils/` no segundo uso real) com teste unitário.
 
 - **O que deve sair do arquivo de interface:**
   - funções auxiliares que não retornam marcação visual;
@@ -78,7 +116,7 @@ O estado local do React guarda somente o que não pode ser derivado de dados já
 
 ### RCT-04 · Efeitos colaterais e estado coordenado em hooks próprios
 
-Componentes visuais não invocam diretamente hooks de efeito colateral, assinatura externa ou máquina de estado. Cada comportamento desse tipo é encapsulado em um hook nomeado próprio, em subpasta dedicada, expondo ao componente apenas a interface mínima necessária.
+Componentes visuais não invocam diretamente hooks de efeito colateral, assinatura externa ou máquina de estado. Cada comportamento desse tipo é encapsulado em um hook nomeado próprio em `hooks/<use-nome>/index.ts` (no domínio ou em `shared/hooks/`, conforme `RCT-01`), expondo ao componente apenas a interface mínima necessária.
 
 - **Quando se aplica:**
   - Hooks proibidos diretamente em componentes visuais:

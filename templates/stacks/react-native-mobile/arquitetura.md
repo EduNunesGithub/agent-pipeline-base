@@ -4,18 +4,40 @@ Define organização idiomática, ciclo de vida mobile, desempenho de listas, tr
 
 ---
 
-### MOB-01 · Rotas finas no Expo Router, domínio em features e uma pasta por componente
+### MOB-01 · Rotas finas no Expo Router, domínio em features e uma unidade por pasta
 
-Arquivos dentro da pasta de rotas do Expo Router apenas declaram navegação, layouts e validação de parâmetros, delegando a renderização às telas de cada domínio. Componentes visuais seguem uma pasta dedicada por componente com teste colado.
+Arquivos dentro da pasta de rotas do Expo Router apenas declaram navegação, layouts e validação de parâmetros, delegando a renderização às telas de cada domínio. Fora da camada de rotas, todo código autoral organiza-se por papel em subpastas canônicas e segue a regra de uma unidade por pasta com teste colado.
 
 - **Como aplicar:**
   - **Camada de rotas (`src/app/`):** mantenha exclusivamente arquivos de rota e layout do Expo Router, sem regra de negócio nem componentes reutilizáveis.
-  - **Camada de domínio (`src/features/<dominio>/`):** separe claramente telas (`screens/`), componentes (`components/`), hooks (`hooks/`) e lógica pura (`domain/`).
-  - **Convenção de `components/`:** cada componente mora em pasta própria (`<componente>/index.tsx` e `<componente>/index.test.tsx`), com subcomponentes exclusivos aninhados em subpastas do pai.
-  - **Camada compartilhada (`src/shared/`):** promova código para `shared/` apenas a partir do segundo uso real entre domínios.
+  - **Camada de domínio (`src/features/<dominio>/`):** crie apenas as subpastas canônicas que o domínio realmente usar:
+    - `screens/`: telas finas montadas pelas rotas de `src/app/`.
+    - `components/`: componentes visuais exclusivos do domínio.
+    - `hooks/`: hooks customizados do domínio (efeitos, assinaturas nativas, queries/mutations e estado coordenado).
+    - `contexts/`: contextos React exclusivos do domínio, cada um encapsulando `createContext` (privado), o `<Nome>Provider` e o hook fino de acesso (`use<Nome>`).
+    - `domain/`: lógica pura testável sem renderizar (regras de negócio, cálculos, validações, formatações e schemas locais).
+    - `data/`: acesso a dados do domínio (fábricas `queryOptions`, clientes HTTP e storage local).
+  - **Camada compartilhada (`src/shared/`):** promova código para `shared/` apenas a partir do segundo uso real entre domínios ou para infraestrutura global do aplicativo, usando exclusivamente subpastas canônicas por papel:
+    - `ui/`: primitivos e componentes base de interface (design system).
+    - `hooks/`: hooks compartilhados ou globais do aplicativo (nunca deixe hooks dentro de `theme/`, `utils/` ou `lib/`).
+    - `contexts/`: contextos globais e composição de providers raiz (como `app-providers/`).
+    - `utils/`: funções puras utilitárias sem I/O (formatação, datas e helpers genéricos).
+    - `lib/`: clientes, adaptadores e configurações de bibliotecas ou infraestrutura externa (HTTP, storage, `QueryClient`).
+    - `theme/`: tokens, fontes e constantes estáticas de tema (sem hooks).
+    - `schemas/`: schemas Zod reutilizados entre múltiplos domínios do aplicativo fora de `@repo/contracts`.
+    - `env/`: leitura e validação centralizada de variáveis de ambiente (`U-03`).
+  - **Uma unidade por pasta e um componente por arquivo:**
+    - Dentro das subpastas canônicas, cada unidade autoral mora em pasta própria (`<unidade>/`), sem arquivos soltos diretamente na pasta agrupadora.
+    - Arquivos permitidos na pasta da unidade: `index.tsx` (quando houver JSX) ou `index.ts` e o teste colado (`index.test.tsx` ou `index.test.ts`).
+    - Cada arquivo de interface define no máximo um componente React exportado.
+    - Subcomponentes exclusivos de um único componente nascem em subpasta aninhada do pai (`<componente>/<subcomponente>/index.tsx`) e só sobem para `components/` ou `shared/ui/` no segundo uso real.
+- **Exceções:**
+  - Arquivos cujo nome e local são impostos pelo framework ou ferramenta (rotas em `src/app/`, arquivos de tema global e configurações na raiz).
+  - Variantes de plataforma da mesma unidade (`index.ios.tsx` e `index.android.tsx`, conforme `MOB-04`).
+  - Recursos estáticos de dados (como JSON embutido) e dublês/fixtures auxiliares de teste em `testing/`.
 - **Verificação:** revisão independente.
 
-> **Por quê:** o Expo Router trata todo arquivo dentro de `app/` como rota; manter pastas dedicadas por componente preserva descoberta clara e testes sempre colados à interface.
+> **Por quê:** o Expo Router trata todo arquivo em `app/` como rota; combinar features por domínio com pastas canônicas por papel e uma unidade por pasta impede que agentes espalhem hooks, contextos e utilitários em locais arbitrários e mantém implementação, subcomponentes e testes sempre coesos.
 
 ```text
 apps/mobile/
@@ -25,18 +47,41 @@ apps/mobile/
     ├── app/                             # Apenas rotas e layouts do Expo Router (`_layout.tsx`, `(tabs)/`)
     ├── features/
     │   └── billing/
-    │       ├── screens/                 # Telas finas montadas pelas rotas
-    │       │   ├── invoice-screen.tsx
-    │       │   └── invoice-screen.test.tsx
-    │       ├── components/              # Uma pasta por componente + teste colado
+    │       ├── screens/
+    │       │   └── invoice-screen/
+    │       │       ├── index.tsx
+    │       │       └── index.test.tsx
+    │       ├── components/
     │       │   └── plan-card/
     │       │       ├── index.tsx
     │       │       ├── index.test.tsx
-    │       │       └── price-badge/
-    │       │           └── index.tsx
-    │       ├── hooks/                   # Efeitos, assinaturas nativas e queries/mutations
-    │       └── domain/                  # Lógica pura testável sem renderizar
-    └── shared/                          # Apenas o que tem 2+ consumidores (ui, api, theme, storage, env)
+    │       │       └── price-badge/     # Subcomponente exclusivo do pai
+    │       │           ├── index.tsx
+    │       │           └── index.test.tsx
+    │       ├── hooks/
+    │       │   └── use-invoice-sync/
+    │       │       ├── index.ts
+    │       │       └── index.test.ts
+    │       ├── contexts/
+    │       │   └── billing-draft/       # createContext privado + Provider + useBillingDraft
+    │       │       ├── index.tsx
+    │       │       └── index.test.tsx
+    │       ├── domain/
+    │       │   └── calculate-total/
+    │       │       ├── index.ts
+    │       │       └── index.test.ts
+    │       └── data/
+    │           └── invoice-queries/
+    │               └── index.ts
+    └── shared/                          # Apenas 2+ consumidores ou infra global
+        ├── ui/                          # Design system (`button/index.tsx`, ...)
+        ├── hooks/                       # Hooks globais (`use-app-fonts/index.ts`, ...)
+        ├── contexts/                    # Providers globais (`app-providers/index.tsx`, ...)
+        ├── utils/                       # Funções puras sem I/O (`format-number/index.ts`, ...)
+        ├── lib/                         # Clientes e adaptadores (`http-client/index.ts`, ...)
+        ├── theme/                       # Tokens e fontes estáticas (`fonts/index.ts`, ...)
+        ├── schemas/                     # Schemas Zod compartilhados no app
+        └── env/                         # Validação de variáveis de ambiente
 ```
 
 ---
