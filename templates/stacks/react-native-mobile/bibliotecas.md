@@ -15,7 +15,7 @@ Matriz de referência para aplicativos mobile. Reavalie contra a versão atual d
 | Conectividade e ciclo de vida | `expo-network` (ou `@react-native-community/netinfo`) e `AppState` nativo |
 | Armazenamento seguro e local | `expo-secure-store` (tokens/segredos) e `react-native-mmkv` (preferências/cache não sensível) |
 | Áreas seguras e teclado | `react-native-safe-area-context` e `react-native-keyboard-controller` |
-| Qualidade estática | ESLint, Perfectionist, Prettier e Knip |
+| Qualidade estática | ESLint, Perfectionist, Prettier (com `prettier-plugin-tailwindcss` quando usar Tailwind) e Knip |
 | Testes | Vitest / Jest (conforme suporte atual do Expo) com React Native Testing Library; Maestro (E2E mobile, sob demanda) |
 
 ---

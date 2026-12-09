@@ -83,10 +83,11 @@ Em projetos que adotam estilização baseada em Tailwind (`Uniwind` ou `NativeWi
     - constantes ou mapas de classes Tailwind declarados antes do componente e variáveis locais intermediárias de `className` antes do `return`;
     - concatenação manual com template literals, operador `+` ou `.join()`;
     - montagem dinâmica de nomes parciais de classe (como `` `bg-${color}` ``), que impede o scanner estático do Tailwind/Uniwind de gerar o estilo em tempo de build.
-  - **Tokens customizados no Tailwind v4:** quando o tema em CSS declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens e registre-a no plugin de ordenação Tailwind, se ativo.
+  - **Tokens customizados no Tailwind v4:** quando o tema em CSS declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens.
+  - **Ordenação automática (`prettier-plugin-tailwindcss`):** configure o plugin no Prettier apontando `tailwindStylesheet` para o CSS global do Tailwind v4, registrando `twMerge` (ou o wrapper em `src/shared/utils/`) em `tailwindFunctions` e listando em `tailwindAttributes` os atributos `*ClassName` customizados da biblioteca (como `contentContainerClassName`).
 - **Exceções:**
   - Quando um primitivo de design system combinar múltiplas dimensões simultâneas de variantes a ponto de comprometer a leitura inline, avalie com o humano uma estratégia dedicada de variantes (`MOB-B01`) em vez de espalhar constantes soltas.
-- **Verificação:** plugin oficial de ordenação Tailwind (quando configurado) e revisão independente.
+- **Verificação:** `prettier-plugin-tailwindcss` no Prettier e revisão independente.
 
 > **Por quê:** `Uniwind` e `NativeWind` não deduplicam classes conflitantes pela ordem na string; manter as classes inline com `twMerge` preserva a localidade visual junto ao elemento, o autocomplete da IDE, a ordenação automática e a precedência previsível de overrides.
 

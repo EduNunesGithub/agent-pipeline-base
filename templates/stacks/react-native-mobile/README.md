@@ -17,7 +17,7 @@ Rotas do Expo Router vivem em `src/app/` de forma fina. Cada domínio mora em `f
 
 ## Pontos para reavaliar na sondagem de adoção
 
-- **Estilização (decisão aberta obrigatória na sondagem):** escolher explicitamente entre abordagem nativa tipada (`StyleSheet` com tema ou `react-native-unistyles`) e utilitária (`Uniwind` ou `NativeWind` com `tailwind-merge`), registrando a escolha em `bibliotecas.md`, ajustando `MOB-V05` e mantendo `MOB-V06` apenas quando adotar estilização baseada em Tailwind.
+- **Estilização (decisão aberta obrigatória na sondagem):** escolher explicitamente entre abordagem nativa tipada (`StyleSheet` com tema ou `react-native-unistyles`) e utilitária (`Uniwind` ou `NativeWind` com `tailwind-merge` e `prettier-plugin-tailwindcss`), registrando a escolha em `bibliotecas.md`, ajustando `MOB-V05` e mantendo `MOB-V06` apenas quando adotar estilização baseada em Tailwind.
 - **Suporte nativo de configurações em TypeScript no SDK atual do Expo:** confirmar se o SDK adotado carrega `metro.config.ts` nativamente e se `babel.config.js` sequer é necessário (em setups padrão modernos do Expo, `babel.config.js` só existe quando há plugins customizados).
 - **Offline e persistência:** confirmar se o aplicativo precisa de cache persistido offline ou apenas cache em memória com revalidação de foco e rede.
 - **Segurança local:** confirmar uso de armazenamento criptografado do sistema para tokens e segredos, reservando armazenamento local rápido apenas para preferências e cache não sensível.

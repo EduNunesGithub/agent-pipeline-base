@@ -15,7 +15,7 @@ Matriz de escolhas preferenciais para aplicações Web. Serve como referência d
 | Estado, coleções e controle no cliente (sob demanda) | TanStack Store, TanStack Virtual e TanStack Pacer |
 | Variáveis de ambiente | T3 Env (`@t3-oss/env-nextjs`) com Zod |
 | Banco e auth (somente se full-stack no Next.js) | PostgreSQL com Drizzle ORM; Better Auth; Nodemailer (Mailpit local) |
-| Qualidade estática | ESLint, Perfectionist, Prettier e Knip |
+| Qualidade estática | ESLint, Perfectionist, Prettier (`prettier-plugin-tailwindcss`) e Knip |
 | Testes | Vitest com Testing Library (unitários); Playwright (E2E) |
 | Hooks Git e commits | Husky e Commitlint |
 

@@ -85,10 +85,11 @@ Mantenha as classes utilitárias inline no próprio elemento seguindo a ordem of
     - constantes ou mapas de classes Tailwind declarados antes do componente e variáveis locais intermediárias de `className` antes do `return`;
     - concatenação manual com template literals, operador `+` ou `.join()`;
     - montagem dinâmica de nomes parciais de classe (como `` `bg-${color}` ``), que impede o scanner estático do Tailwind de gerar o estilo.
-  - **Tokens customizados no Tailwind v4:** quando o tema em CSS declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens e registre-a no plugin de ordenação Tailwind, se ativo.
+  - **Tokens customizados no Tailwind v4:** quando o tema em CSS declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens.
+  - **Ordenação automática (`prettier-plugin-tailwindcss`):** configure o plugin no Prettier apontando `tailwindStylesheet` para o CSS global do Tailwind v4 e registrando `twMerge` (ou o wrapper em `src/shared/utils/`) em `tailwindFunctions`.
 - **Exceções:**
   - Quando um primitivo de design system combinar múltiplas dimensões simultâneas de variantes a ponto de comprometer a leitura inline, avalie com o humano uma estratégia dedicada de variantes (`WEB-B01`) em vez de espalhar constantes soltas.
-- **Verificação:** plugin oficial de ordenação Tailwind e revisão independente.
+- **Verificação:** `prettier-plugin-tailwindcss` no Prettier e revisão independente.
 
 > **Por quê:** preserva localidade visual junto ao elemento, autocomplete da IDE, ordenação automática e resolução previsível de conflitos entre utilidades.
 
