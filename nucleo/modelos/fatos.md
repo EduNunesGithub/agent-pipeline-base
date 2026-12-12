@@ -28,6 +28,10 @@ Comandos verificados na prática (instalação e execução ficam no `README.md`
 # <comando-de-checagem-com-escopo>
 ```
 
+## Ambiente de QA
+
+<!-- Por app, informe apenas o que faltar no README: alvo isolado, perfis sintéticos, ferramentas disponíveis, limites de efeitos externos, descarte autorizado e lacunas. Nunca inclua segredos. -->
+
 ## Caminhos protegidos
 
 Qualquer criação, alteração ou remoção nestes caminhos exige autorização explícita em `Protegidos autorizados` na delegação e destaque obrigatório na entrega final (`ia/protecao.md`):

@@ -8,8 +8,10 @@ Esta pasta (`ia/`) organiza como os agentes de IA planejam, implementam, revisam
 2. Perguntas e explicações são respondidas diretamente, sem delegação.
 3. Pedidos que mudam código são delegados de forma sequencial a um **Implementador** com nível adequado à complexidade (`executor-rapido`, `executor-padrao` ou `executor-avancado`).
 4. O implementador tem autonomia real para pesquisar o código (partindo do Mapa de Capacidades), decidir como implementar dentro das regras, escrever testes e rodar checagens.
-5. O orquestrador confere o resultado, executa as checagens completas e, quando há risco, aciona o **Revisor** independente (contexto limpo, até 5 ciclos com triagem obrigatória após o ciclo 2).
+5. O orquestrador confere o resultado, executa as checagens completas, delega ao **QA** a validação de comportamento observável e, quando há risco, aciona o **Revisor** independente (contexto limpo, até 5 ciclos com triagem obrigatória após o ciclo 2).
 6. A entrega lista de forma direta o que mudou, eventuais escolhas relevantes, caminhos protegidos alterados e como o trabalho foi verificado. Commits só acontecem quando você pedir.
+
+Para testar sem alterar o projeto, peça por exemplo “Use o QA para cadastrar um item, reabrir a lista e tentar um cadastro inválido no ambiente de teste”. O relatório mostra o que passou, falhou ou ficou sem verificação.
 
 ## Onde encontrar cada coisa
 
@@ -31,6 +33,7 @@ ia/
 ├── README.md          # Este guia humano
 ├── fluxo.md           # Ciclo de trabalho do Orquestrador
 ├── implementador.md   # Contrato e autonomia do Implementador
+├── qa.md              # Validação prática do produto
 ├── revisor.md         # Contrato anti-viés do Revisor
 ├── revisao.md         # Protocolo de ciclos, alerta pós-ciclo 2 e anti-oscilação
 ├── protecao.md        # Proteção de arquivos sensíveis sem interrupções de permissão

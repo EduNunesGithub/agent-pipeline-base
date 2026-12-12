@@ -8,6 +8,7 @@ Com o humano, comunique-se em português do Brasil, de forma natural, clara e di
   - Pergunta, conversa ou pedido de explicação: responda diretamente, sem abrir delegação.
   - Pedido que altera o repositório: siga `ia/fluxo.md`.
 - **Implementador** (`executor-rapido`, `executor-padrao`, `executor-avancado`): subagente que pesquisa o código, decide como construir dentro das regras, implementa, testa e valida. Siga `ia/implementador.md`.
+- **QA** (`qa`): subagente independente que opera o produto e verifica critérios observáveis conforme `ia/qa.md`. Para pedidos exclusivos de validação prática, o orquestrador segue diretamente `ia/fluxo.md`, seção 6, item 2.
 - **Revisor** (`revisor`): subagente independente, sempre com contexto limpo e somente leitura, que audita a mudança final. Siga `ia/revisor.md`.
 
 Subagente conhece apenas o que recebeu na delegação. Não pergunta ao humano, não delega a outros agentes e não edita arquivos da pipeline (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/`). Se travar, devolve o bloqueio com sua recomendação.

@@ -112,8 +112,11 @@ O relato do implementador não substitui verificação objetiva. Ao receber o re
 ## 6. Validar e acionar revisão
 
 1. **Checagens completas (`ia/fatos.md`):** rode a suíte completa aplicável (tipos, lint, formato, testes, build) no estado integrado final. Não repita checagens idênticas no mesmo estado sem mudança.
-2. **Validação prática do produto:** proporcional ao risco — verifique interface visível, fluxos principais e caminhos de erro (entrada inválida, acesso negado, estado vazio).
-   - **Quando o terminal não tiver acesso a dispositivo, emulador ou navegador visual** (comum em apps mobile ou ambientes headless): execute toda a bateria automatizada disponível (testes unitários, de componentes/integração, typecheck e build) e **registre explicitamente o que ficou pendente de conferência visual ou tátil pelo humano** para declarar na entrega. Nunca finja que verificou uma tela que não pôde observar.
+2. **QA independente (`ia/qa.md`):** delegue a uma instância limpa de `qa` sempre que a mudança puder afetar comportamento observável, inclusive visual, ou o humano pedir validação prática. Dispense para alterações sem impacto executável, como documentação interna.
+   - Envie objetivo, critérios observáveis, invariantes, superfícies, versão alvo, ambiente e limites autorizados. Omita a solução e o relato do executor. Confira se a evidência demonstra cada resultado e se o estado do repositório foi preservado.
+   - **Pedido exclusivo de QA:** delegue diretamente, sem implementar nem exigir o portão de uma alteração. Entregue o diagnóstico mesmo se houver falhas. Não inicie correções sem pedido.
+   - **Reprovado:** devolva ao implementador os casos reproduzíveis no escopo. Após qualquer correção, inclusive da revisão, repita o Diff Gate, as checagens aplicáveis e o QA dos cenários afetados e regressões próximas antes de aceitar. Preserve a contagem e os limites de `ia/revisao.md` durante a revisão. Se a mesma falha persistir sem progresso após duas tentativas de correção, pare e entregue `Parcial.` com diagnóstico.
+   - **Inconclusivo:** tente resolver o bloqueio dentro das autorizações e prossiga com as verificações viáveis, inclusive a revisão de risco. Enquanto faltar comprovação necessária, entregue a mudança como `Parcial.` com o próximo passo concreto.
 3. **Critério de risco para revisão independente:** acione `ia/revisao.md` sempre que houver qualquer um destes sinais:
    - mudança estrutural ou fundação de que outras partes vão depender;
    - dado persistido, migração, contrato compartilhado ou rota/API pública;
@@ -134,7 +137,7 @@ Estruture a entrega de forma limpa e sem ruído:
   - escolhas relevantes de produto ou arquitetura feitas sem especificação prévia, com justificativa;
   - caminhos protegidos alterados (com o motivo de cada um);
   - **alerta de revisão**, se a tarefa passou de 2 ciclos de revisão (informando quantos ciclos levou e o diagnóstico);
-  - **validação visual/interativa pendente**, quando o ambiente de terminal não permitiu abrir tela, emulador ou dispositivo real;
+  - **veredito de QA**, com evidências resumidas por critério, falhas e lacunas quando acionado;
   - pendências graves vistas fora do escopo (como pergunta com recomendação);
   - qualquer item não verificado ou proposta de ajuste na pipeline aguardando aprovação.
 - **Última linha:** como o resultado foi verificado (checagens executadas e validação prática realizada).
