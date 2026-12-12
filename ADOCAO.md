@@ -25,7 +25,8 @@ Conduza **uma rodada objetiva** de perguntas agrupadas (com opções e recomenda
 | **Produto e escopo** | O que o projeto resolve, se é app único ou monorepo, e quais módulos ou apps nascem agora |
 | **Stacks e arquitetura** | Linguagens, frameworks, bancos/ORMs, bibliotecas-chave (como estilização no Mobile, adapter HTTP e ORM no NestJS) e restrições de plataforma |
 | **Qualidade e convenções** | Preferências fortes de estilo, ferramentas de lint/formatação/testes, idioma do código vs. interface/documentação e ambiente local (como Docker) |
-| **Ferramentas de IA** | Quais ferramentas o humano usa no projeto (Claude Code, Codex, Antigravity ou outra) e quais modelos atuais devem mapear para `executor-rapido`, `executor-padrao`, `executor-avancado` e `revisor` |
+| **Ferramentas de IA** | Quais ferramentas o humano usa no projeto (Claude Code, Codex, Antigravity ou outra) e quais modelos atuais devem mapear para `executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor` e `qa` |
+| **QA de produto** | Quais jornadas são críticas, quais ambientes e dados de teste estão autorizados e que ferramentas permitem operar cada interface? |
 | **Restrições críticas** | Requisitos de segurança, compliance, integrações sensíveis ou partes legadas intocáveis |
 
 - Se o humano já respondeu parte disso no pedido inicial, não repita a pergunta.
@@ -59,7 +60,7 @@ Antes de criar ou alterar qualquer arquivo no destino, apresente um resumo objet
 1. **Arquitetura da pipeline no destino:** quais camadas e arquivos/subpastas de `ia/regras/` serão materializados e como o contexto será isolado (projeto único vs. `AGENTS.md` aninhados em monorepo).
 2. **Adaptações, mesclagens e revisões críticas:** ajustes feitos em relação aos templates (por evolução de versão, substituição de regras universais ou poda pelo linter) — ou, no modo genérico, o conjunto de regras e ferramentas propostas.
 3. **Checagens determinísticas e caminhos protegidos:** quais comandos entram como portão obrigatório e quais caminhos ficam declarados como protegidos em `ia/fatos.md`.
-4. **Mapeamento de agentes e modelos:** os 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`) e o `revisor`, nos adaptadores das ferramentas escolhidas, com os modelos/esforços confirmados.
+4. **Mapeamento de agentes e modelos:** os 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`), o `revisor` e o `qa`, nos adaptadores das ferramentas escolhidas, com os modelos/esforços confirmados.
 5. **Em projeto existente — choques de convenção:** lista de padrões consistentes já presentes no código que divergem das regras propostas, pedindo escolha para cada um:
    - adotar a regra e registrar o código antigo como dívida; ou
    - adaptar a regra ao padrão já consolidado no projeto.
@@ -85,6 +86,7 @@ Materialize **apenas** o que o projeto usa (nunca copie templates de stacks não
     ├── README.md              # Adaptado de `nucleo/README-pipeline.md`
     ├── fluxo.md               # De `nucleo/fluxo.md`
     ├── implementador.md       # De `nucleo/implementador.md`
+    ├── qa.md                  # De `nucleo/qa.md`
     ├── revisor.md             # De `nucleo/revisor.md`
     ├── revisao.md             # De `nucleo/revisao.md`
     ├── protecao.md            # De `nucleo/protecao.md`
@@ -128,7 +130,8 @@ Antes de dar a adoção como concluída, confira todos os itens:
 - [ ] Nenhum template de stack não utilizada foi copiado para o destino.
 - [ ] Todos os caminhos, títulos e IDs de regras citados entre os arquivos existem e batem exatamente.
 - [ ] `.claude/settings.json` (se adotado) não contém regras `Edit(...)` em `permissions.ask`.
-- [ ] Os adaptadores adotados (`.claude/`, `.codex/`, `.agents/`) estão espelhados nos mesmos 4 agentes e com modelos válidos confirmados.
+- [ ] Os adaptadores adotados (`.claude/`, `.codex/`, `.agents/`) estão espelhados nos mesmos 5 agentes e com modelos válidos confirmados.
+- [ ] Cada adaptador reconhece `qa` e alcança `ia/qa.md`. Se já houver produto executável, delegue uma jornada curta e confira ação, efeito e evidência. Se faltar acesso ou produto, registre a limitação em `ia/fatos.md` e repita ao desbloquear.
 - [ ] O Mapa de Capacidades materializado no destino contém apenas capacidades reais (sem a seção `## Modelo de referência` com exemplos fictícios).
 - [ ] `ia/fatos.md` lista apenas comandos testados e os caminhos protegidos do projeto (incluindo as pastas das ferramentas de IA adotadas), e teve `Estado da pipeline` atualizado de `em adoção` para `em uso`.
 - [ ] As checagens completas do projeto passam no estado final.

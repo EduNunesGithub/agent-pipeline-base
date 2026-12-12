@@ -23,6 +23,7 @@ agent-pipeline-base/
 │   ├── README-pipeline.md     # Guia humano da pipeline no projeto destino
 │   ├── fluxo.md               # Ciclo do Orquestrador
 │   ├── implementador.md       # Contrato do Implementador
+│   ├── qa.md                  # Validação do produto em execução
 │   ├── revisor.md             # Contrato do Revisor independente
 │   ├── revisao.md             # Mecânica de revisão (até 5 ciclos, alerta pós-ciclo 2, anti-viés)
 │   ├── protecao.md            # Proteção de arquivos sensíveis sem `permissions.ask`
@@ -58,6 +59,7 @@ Leia ADOCAO.md primeiro e conduza a sondagem comigo antes de criar ou alterar ar
 ## Pilares arquiteturais
 
 - **Autonomia real do implementador:** o orquestrador define objetivo, escopo e critérios verificáveis — nunca dita lista fechada de arquivos nem desenho interno. Execução sequencial, sem paralelismo de implementação, com 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`).
+- **QA independente:** o `qa` exercita jornadas reais, investiga falhas e comprova resultados por critério em Claude Code, Codex e Antigravity. Para projetos já em uso, incorpore `ia/qa.md`, o agente de cada adaptador e as mudanças de roteamento e fluxo preservando as regras locais. Confira a integração pela Etapa 6 de `ADOCAO.md`.
 - **Revisão anti-viés e convergente:** portão determinístico obrigatório antes do revisor, leitura fora do diff, auto-refutação obrigatória antes de reportar achados, direito de contestação fundamentada pelo implementador e teto de 5 ciclos com triagem obrigatória após o ciclo 2.
 - **Proteção sem fricção:** zero `Edit(...)` em `permissions.ask`. Caminhos protegidos são declarados em `ia/fatos.md`, autorizados na delegação quando necessários, conferidos por Diff Gate e destacados antes do commit.
 - **Descoberta rápida sem documentar código:** Mapa de Capacidades agrupado por seções semânticas (1 linha por capacidade macro e sua pasta de entrada), particionado por app/pacote em monorepos, sem assinaturas nem explicações de implementação.

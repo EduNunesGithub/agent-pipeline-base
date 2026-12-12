@@ -32,7 +32,11 @@ Configure apenas bloqueios destrutivos em `permissions.deny`, sem adicionar prom
 ## Checklist obrigatório na adoção
 
 1. **Verifique a documentação oficial atual do Antigravity** para confirmar os campos de frontmatter suportados em `.agents/agents/*.md`, os valores aceitos por `commandExecutionPolicy`, os nomes exatos das ferramentas em `tools` e os modelos/tiers válidos (como `flash_lite`, `flash`, `pro` ou `inherit`).
-2. **Preencha os modelos reais** nos 4 arquivos de `.agents/agents/` substituindo os placeholders (`<modelo-rapido>`, `<modelo-padrao>`, `<modelo-avancado>`, `<modelo-revisor>`) conforme acordado na sondagem.
+2. **Preencha os modelos reais** nos 5 arquivos de `.agents/agents/` substituindo os placeholders (`<modelo-rapido>`, `<modelo-padrao>`, `<modelo-avancado>`, `<modelo-revisor>`, `<modelo-qa>`) conforme acordado na sondagem.
 3. **Mantenha o `revisor` estritamente somente leitura:** preserve `commandExecutionPolicy: sandbox` e a allowlist `tools` sem ferramentas de escrita em `.agents/agents/revisor.md`, mantendo `send_message` para comunicação com o orquestrador.
 4. **Configure permissões destrutivas fora do frontmatter:** aplique as regras `permissions.deny` acima via `/permissions` (escopo do projeto) ou `settings.json`, mantendo `.agents/**`, `.agent/**` e `GEMINI.md` listados em `ia/fatos.md › Caminhos protegidos`.
-5. **Espelhamento entre ferramentas:** se o projeto também usar `.claude/` ou `.codex/`, mantenha exatamente os mesmos 4 agentes (`executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor`) em todos os adaptadores adotados.
+5. **Espelhamento entre ferramentas:** se o projeto também usar `.claude/` ou `.codex/`, mantenha exatamente os mesmos 5 agentes (`executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor`, `qa`) em todos os adaptadores adotados.
+
+## QA em execução
+
+Em `qa.md`, mantenha `inheritMcp: true` para acessar servidores MCP do workspace e complete `tools` com as ferramentas nativas de interação e inspeção visual disponíveis para o alvo. Confira os nomes na versão instalada e teste o acesso pelo subagente mantendo a sandbox.
