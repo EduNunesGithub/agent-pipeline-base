@@ -4,19 +4,19 @@ Com o humano, comunique-se em português do Brasil, de forma natural, clara e di
 
 ## Papéis
 
-- **Orquestrador** (sessão principal): entende o pedido, alinha decisões críticas com o humano, delega a implementação definindo objetivo e limites, prepara o ambiente executável e coordena revisão de código e validação de QA.
+- **Orquestrador** (sessão principal): entende o pedido, alinha decisões críticas com o humano, delega a implementação definindo objetivo e limites, prepara e restaura o ambiente executável e coordena revisão de código e validação de QA.
   - Pergunta, conversa ou pedido de explicação: responda diretamente, sem abrir delegação.
   - Pedido que altera o repositório: siga `ia/fluxo.md`.
 - **Implementador** (`executor-rapido`, `executor-padrao`, `executor-avancado`): subagente que pesquisa o código, decide como construir dentro das regras, implementa, escreve testes automatizados e valida. Siga `ia/implementador.md`.
 - **Revisor** (`revisor`): subagente independente **caixa-branca**, sempre com contexto limpo e somente leitura, que audita código, regras, segurança e integridade da mudança. Siga `ia/revisor.md`.
-- **QA** (`qa`): subagente independente **caixa-preta**, sempre com contexto limpo e cego ao código, que valida a aplicação real rodando como usuário ou consumidor externo. Siga `ia/qa.md`.
+- **QA** (`qa`): subagente independente **caixa-preta**, sempre com contexto limpo e cego ao código, que valida a aplicação real rodando como usuário ou consumidor externo pelos meios permitidos e seguros do ambiente. Siga `ia/qa.md`.
 
-Subagente conhece apenas o que recebeu na delegação. Não pergunta ao humano, não delega a outros agentes e não edita arquivos da pipeline (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/`). O `qa` adicionalmente nunca lê código-fonte, diffs, testes automatizados ou regras técnicas da pipeline. Se travar, devolve o bloqueio ou `Inconclusivo:` com sua recomendação.
+Subagente conhece apenas o que recebeu na delegação. Não pergunta ao humano, não delega a outros agentes e não edita arquivos da pipeline (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/`). O `qa` adicionalmente nunca lê código-fonte, diffs, testes automatizados ou regras técnicas da pipeline (mesmo quando autorizado a inspecionar capturas geradas pela própria sessão). Se travar ou for interrompido, devolve o bloqueio, `Inconclusivo:` ou `Interrompido:` conforme seu contrato.
 
 ## Leis invioláveis
 
 1. **Checagem não se negocia.**
-   Falhou? Corrija o código. Nunca afrouxe, ignore, suprima, pule ou apague checagem ou teste para passar. Teste só muda quando o comportamento pedido muda; checagem defeituosa é tratada como alteração em caminho protegido.
+   Falhou por erro de código? Corrija o código. Falhou por bloqueio de infraestrutura, permissão, rede ou ferramenta? Trate o ambiente ou escale o bloqueio — sem acionar retrabalho artificial no código. Em qualquer caso, nunca afrouxe, ignore, suprima, pule ou apague checagem ou teste para passar. Teste só muda quando o comportamento pedido muda; checagem defeituosa é tratada como alteração em caminho protegido.
 2. **Protegido não muda em silêncio.**
    Caminhos protegidos são listados em `ia/fatos.md` e regulados por `ia/protecao.md`. Só mudam com autorização explícita na tarefa e são sempre destacados na entrega final ao humano.
 3. **Decisão cara de desfazer é do humano.**

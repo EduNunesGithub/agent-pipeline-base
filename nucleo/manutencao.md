@@ -52,6 +52,7 @@ A pipeline não usa tetos numéricos arbitrários de linhas, pois cortes artific
 - **Arquivos em `ia/regras/`:** organizados naturalmente por assunto e escopo coeso — usando múltiplos arquivos finos ou subpastas por app/stack (como `ia/regras/base/`, `ia/regras/api/`, `ia/regras/mobile/`) em vez de fundir camadas diferentes num único arquivo extenso.
 - **Poda contínua em mudanças:** sempre que uma regra virar checagem automática sem exceção ou perder objeto, remova-a. Nunca sacrifique clareza para economizar linhas, e nunca mantenha texto redundante.
 - **Mapa de Capacidades:** permanece em granularidade macro (seções semânticas com 1 linha por capacidade e sua pasta de entrada), particionado por app ou pacote em monorepos.
+- **Consistência entre adaptadores (`.claude/`, `.codex/`, `.agents/`):** todos os adaptadores adotados preservam os mesmos 5 agentes, o contrato caixa-preta sincronizado com `ia/qa.md` e via operacional ativa verificada para o `qa` (podendo usar meios nativos diferentes por ferramenta de IA). Nunca fixe no texto de um adaptador instruções exclusivas de ferramenta externa que possam divergir de `ia/fatos.md`; qualquer alteração no meio operacional ou no nível de isolamento do `qa` atualiza `ia/fatos.md` e revisa todos os adaptadores adotados em conjunto.
 
 ---
 
@@ -74,4 +75,4 @@ Mesmo em caso de falha recorrente, o orquestrador **leva como proposta na entreg
 - adicione nova obrigação, altere o rigor de uma regra existente ou remova uma regra;
 - transforme em dívida código que hoje cumpre as regras;
 - mude as bibliotecas acordadas ou as `Leis invioláveis` de `AGENTS.md`;
-- altere modelos, esforços, ferramentas ou permissões nos adaptadores (`.claude/`, `.codex/`, `.agents/`).
+- altere modelos, esforços, ferramentas, permissões ou o nível de isolamento efetivo do `qa` nos adaptadores (`.claude/`, `.codex/`, `.agents/`).

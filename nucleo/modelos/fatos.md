@@ -30,16 +30,20 @@ Comandos verificados na prática (instalação e execução ficam no `README.md`
 
 ## Ambiente de QA (validação viva)
 
-Informações usadas **exclusivamente pelo Orquestrador** para subir/confirmar o ambiente executável e preencher o Charter do `qa` (`ia/validacao-qa.md`), sem jamais registrar segredos reais nem credenciais de produção:
+Informações usadas **exclusivamente pelo Orquestrador** para preparar e restaurar o ambiente executável, acompanhar a prontidão dos adaptadores e preencher o Charter do `qa` (`ia/validacao-qa.md`), sem jamais registrar segredos reais nem credenciais de produção:
 
 ```text
 # Substitua pelos fatos conferidos do projeto destino na adoção:
 # - Superfície(s): Web | Mobile | API pública | CLI
-# - Ponto de entrada local: <URL, porta, comando do binário ou emulador>
-# - Contrato público (se API/CLI): <URL de OpenAPI/Swagger ou comando --help>
-# - Ferramenta/MCP usada pelo QA: <ex.: Playwright MCP, browser nativo, Maestro/Appium MCP, cliente HTTP>
-# - Perfis/seed locais de teste: <contas locais não sensíveis ou comando de reset/seed, se aplicável>
-# - Limitações conhecidas de ambiente: <ex.: sem emulador iOS em CI/Windows — vira pendência de QA>
+# - Ponto de entrada local: <URL, porta, comando do binário ou ambiente/emulador local>
+# - Contrato público (se API/CLI): <URL de contrato/OpenAPI ou comando --help>
+# - Meios de interação e isolamento por ferramenta de IA:
+#     - <ferramenta-1>: <meio operacional seguro verificado — ex.: navegador/plugin nativo, controle nativo de interface, MCP configurado ou ferramenta de superfície/dispositivo/HTTP/CLI> · isolamento: <técnico + contextual + contratual | contextual + contratual>
+#     - <ferramenta-2>: <meio operacional seguro verificado> · isolamento: <técnico + contextual + contratual | contextual + contratual>
+# - Preparação e restauração de estado: <como preparar estado limpo, descartável ou restaurável antes do QA e restaurar ao estado inicial ao final>
+# - Perfis ou dados locais de teste: <contas ou perfis descartáveis não sensíveis, se aplicável>
+# - Interferências conhecidas de build: <ex.: sobreposições visuais de desenvolvimento no build local, se houver>
+# - Limitações conhecidas de ambiente: <ex.: hardware/sensor físico ausente ou integração externa sem sandbox>
 ```
 
 ## Caminhos protegidos

@@ -18,7 +18,7 @@ Siga esta ordem antes de escrever código:
 
 ## 2. Autonomia e critérios de decisão
 
-Tudo o que a delegação não fixou como invariante é decisão sua, respeitando as regras do projeto:
+Tudo o que a delegação não fixou como critério obrigatório de produto ou invariante — incluindo estrutura interna, algoritmos, parâmetros técnicos e detalhes de implementação — é decisão sua, respeitando as regras do projeto:
 
 - **Organização idiomática:** decida quais arquivos criar, editar ou remover seguindo rigorosamente as convenções da stack e do framework do escopo.
 - **Completude do objetivo:** entregue o comportamento principal e os casos óbvios que ele implica (estados de erro, carregamento, vazio e validação nas fronteiras), sem inventar funcionalidades fora do pedido.
@@ -69,7 +69,7 @@ Antes de devolver, preserve o que já for seguro e coerente — não adivinhe o 
 
 Antes de encerrar, execute e inspecione seu próprio trabalho:
 
-1. Rode as checagens do escopo definidas em `ia/fatos.md` e nos critérios de aceitação (lint, formatação, tipos, testes relevantes) e corrija tudo o que falhar — sem jamais suprimir avisos ou afrouxar testes.
+1. Rode as checagens do escopo definidas em `ia/fatos.md` e nos critérios de aceitação (lint, formatação, tipos, testes relevantes) e corrija tudo o que falhar por erro de código — sem jamais suprimir avisos ou afrouxar testes. Se uma checagem falhar por bloqueio real de infraestrutura, permissão, rede ou ferramenta ausente, não afrouxe a checagem nem invente contorno no código: devolva `Situação: bloqueio` com o diagnóstico objetivo.
 2. Releia seu `git diff` completo e a lista de arquivos novos contra as regras do escopo:
    - nenhuma dívida imitada ou solução duplicada;
    - nenhuma alteração acidental em arquivo fora do escopo ou protegido não autorizado;
