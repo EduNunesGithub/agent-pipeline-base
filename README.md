@@ -23,8 +23,10 @@ agent-pipeline-base/
 │   ├── README-pipeline.md     # Guia humano da pipeline no projeto destino
 │   ├── fluxo.md               # Ciclo do Orquestrador
 │   ├── implementador.md       # Contrato do Implementador
-│   ├── revisor.md             # Contrato do Revisor independente
+│   ├── revisor.md             # Contrato caixa-branca do Revisor independente
 │   ├── revisao.md             # Mecânica de revisão (até 5 ciclos, alerta pós-ciclo 2, anti-viés)
+│   ├── qa.md                  # Contrato caixa-preta Sênior do QA independente (cego ao código)
+│   ├── validacao-qa.md        # Protocolo de validação viva (Charter cego, até 3 ciclos, anti-ping-pong)
 │   ├── protecao.md            # Proteção de arquivos sensíveis sem `permissions.ask`
 │   ├── manutencao.md          # Congelamento da pipeline, padrão de escrita e controle anti-inchaço
 │   ├── principios-universais.md
@@ -58,7 +60,8 @@ Leia ADOCAO.md primeiro e conduza a sondagem comigo antes de criar ou alterar ar
 ## Pilares arquiteturais
 
 - **Autonomia real do implementador:** o orquestrador define objetivo, escopo e critérios verificáveis — nunca dita lista fechada de arquivos nem desenho interno. Execução sequencial, sem paralelismo de implementação, com 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`).
-- **Revisão anti-viés e convergente:** portão determinístico obrigatório antes do revisor, leitura fora do diff, auto-refutação obrigatória antes de reportar achados, direito de contestação fundamentada pelo implementador e teto de 5 ciclos com triagem obrigatória após o ciclo 2.
+- **Revisão caixa-branca anti-viés e convergente:** portão determinístico obrigatório antes do revisor, leitura fora do diff, auto-refutação obrigatória antes de reportar achados, direito de contestação fundamentada pelo implementador e teto de 5 ciclos com triagem obrigatória após o ciclo 2.
+- **Validação caixa-preta real (QA Sênior):** subagente independente e cego ao código (isolado por restrição de ferramentas nos adaptadores e por Charter em linguagem 100% de produto), que testa a aplicação real rodando (Web, Mobile, API pública ou CLI) com técnicas exploratórias Sênior, travas anti-racionalização e teto de 3 ciclos com proteção anti-ping-pong (`Revisor ↔ QA`), convertendo defeitos confirmados em testes automatizados de regressão.
 - **Proteção sem fricção:** zero `Edit(...)` em `permissions.ask`. Caminhos protegidos são declarados em `ia/fatos.md`, autorizados na delegação quando necessários, conferidos por Diff Gate e destacados antes do commit.
 - **Descoberta rápida sem documentar código:** Mapa de Capacidades agrupado por seções semânticas (1 linha por capacidade macro e sua pasta de entrada), particionado por app/pacote em monorepos, sem assinaturas nem explicações de implementação.
 - **Contexto mínimo e congelamento da pipeline:** `AGENTS.md` raiz focado apenas em governança global e roteamento, `AGENTS.md` (e `CLAUDE.md`) aninhados por escopo em monorepos, arquivos de regras divididos por coesão e proibição de crescimento espontâneo da pipeline.

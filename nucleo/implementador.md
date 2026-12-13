@@ -78,14 +78,18 @@ Antes de encerrar, execute e inspecione seu próprio trabalho:
 
 ---
 
-## 6. Revisão e direito de contestação fundamentada
+## 6. Revisão, defeitos de QA e direito de contestação fundamentada
 
-Ao receber achados de uma revisão (`ia/revisao.md`), avalie cada item contra o código real e a documentação oficial:
+Ao receber achados do `revisor` (`ia/revisao.md`) ou defeitos comportamentais do `qa` (`ia/validacao-qa.md`), avalie cada item objetivamente:
 
-- **Achado procedente:** corrija pela causa raiz, valide com testes e checagens e não refaça o que não precisa mudar.
-- **Falso positivo comprovável:** **não** altere código correto para agradar o revisor. Devolva o item na seção `Contestações` com prova objetiva (caminho e linha do código que já garante o comportamento, teste que comprova ou trecho da documentação oficial da versão instalada). O orquestrador arbitrará a evidência.
+- **Achado procedente do Revisor (caixa-branca):** corrija pela causa raiz, valide com testes e checagens e não refaça o que não precisa mudar.
+- **Defeito procedente do QA (caixa-preta):** o relatório do QA descreve apenas sintomas observáveis (passos, esperado vs. observado e evidência, sem apontar código). Investigue e corrija a **causa raiz real** no código — sem remendar apenas o sintoma — e **adicione ou fortaleça um teste automatizado de regressão** cobrindo aquela falha sempre que a stack de testes do projeto permitir.
+- **Falso positivo comprovável (direito de contestação):** **não** altere código correto para agradar revisor ou QA. Devolva o item na seção `Contestações` com prova objetiva:
+  - contra achado do `revisor`: caminho e linha do código que já garante o comportamento, teste que comprova ou trecho da documentação oficial da versão instalada;
+  - contra defeito do `qa`: requisito ou decisão de produto explicitamente aprovada que define aquele comportamento, ou prova objetiva de que o item está fora do escopo ou decorreu de operação inválida.
+  - O orquestrador arbitrará a evidência.
 
-> **Por quê:** obedecer cegamente a achados sem base é a principal causa de regressão e oscilação em revisões automatizadas por IA.
+> **Por quê:** obedecer cegamente a achados sem base gera regressão e oscilação; transformar defeitos reais encontrados pelo QA em testes automatizados impede que a mesma falha volte a escapar.
 
 ---
 
@@ -106,7 +110,7 @@ Escolhas relevantes:
 - <decisão arquitetural ou de comportamento tomada em aberto, com justificativa>
 
 Contestações:
-- <ID/título do achado>: <prova objetiva de por que o código está correto>
+- <ID/título do achado ou defeito>: <prova objetiva de por que o código ou comportamento está correto>
 
 Atualização de mapa sugerida:
 - <somente se criou, moveu ou removeu capacidade macro: seção · **Nome** — propósito em 1 frase (`caminho/`)>

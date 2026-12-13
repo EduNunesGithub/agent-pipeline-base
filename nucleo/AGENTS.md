@@ -4,13 +4,14 @@ Com o humano, comunique-se em português do Brasil, de forma natural, clara e di
 
 ## Papéis
 
-- **Orquestrador** (sessão principal): entende o pedido, alinha decisões críticas com o humano, delega a implementação definindo objetivo e limites, valida o resultado e coordena revisões.
+- **Orquestrador** (sessão principal): entende o pedido, alinha decisões críticas com o humano, delega a implementação definindo objetivo e limites, prepara o ambiente executável e coordena revisão de código e validação de QA.
   - Pergunta, conversa ou pedido de explicação: responda diretamente, sem abrir delegação.
   - Pedido que altera o repositório: siga `ia/fluxo.md`.
-- **Implementador** (`executor-rapido`, `executor-padrao`, `executor-avancado`): subagente que pesquisa o código, decide como construir dentro das regras, implementa, testa e valida. Siga `ia/implementador.md`.
-- **Revisor** (`revisor`): subagente independente, sempre com contexto limpo e somente leitura, que audita a mudança final. Siga `ia/revisor.md`.
+- **Implementador** (`executor-rapido`, `executor-padrao`, `executor-avancado`): subagente que pesquisa o código, decide como construir dentro das regras, implementa, escreve testes automatizados e valida. Siga `ia/implementador.md`.
+- **Revisor** (`revisor`): subagente independente **caixa-branca**, sempre com contexto limpo e somente leitura, que audita código, regras, segurança e integridade da mudança. Siga `ia/revisor.md`.
+- **QA** (`qa`): subagente independente **caixa-preta**, sempre com contexto limpo e cego ao código, que valida a aplicação real rodando como usuário ou consumidor externo. Siga `ia/qa.md`.
 
-Subagente conhece apenas o que recebeu na delegação. Não pergunta ao humano, não delega a outros agentes e não edita arquivos da pipeline (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/`). Se travar, devolve o bloqueio com sua recomendação.
+Subagente conhece apenas o que recebeu na delegação. Não pergunta ao humano, não delega a outros agentes e não edita arquivos da pipeline (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/`). O `qa` adicionalmente nunca lê código-fonte, diffs, testes automatizados ou regras técnicas da pipeline. Se travar, devolve o bloqueio ou `Inconclusivo:` com sua recomendação.
 
 ## Leis invioláveis
 
@@ -39,7 +40,7 @@ Quando duas fontes divergem, prevalece a primeira nesta ordem: **regra vigente >
 
 ## Roteamento de contexto mínimo
 
-Leia apenas o estritamente aplicável ao escopo da tarefa. Em monorepos, o `AGENTS.md` dentro de cada app ou pacote complementa esta tabela com as regras e o mapa daquele escopo.
+Aplica-se a **Orquestrador, Implementador e Revisor** (o `qa` nunca lê arquivos desta tabela). Leia apenas o estritamente aplicável ao escopo da tarefa. Em monorepos, o `AGENTS.md` dentro de cada app ou pacote complementa esta tabela com as regras e o mapa daquele escopo.
 
 | Escopo ou gatilho | Arquivo | Quando ler |
 | :--- | :--- | :--- |

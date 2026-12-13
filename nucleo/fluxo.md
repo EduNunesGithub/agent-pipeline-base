@@ -79,7 +79,7 @@ Regras aplicáveis:
 - <arquivos de ia/regras/ e mapa de capacidades relevantes para o escopo>
 
 Contexto de tentativa anterior:
-- <somente em retrabalho: o que falhou, a evidência concreta ou achados de revisão>
+- <somente em retrabalho: o que falhou, a evidência concreta, achados de revisão ou defeitos comportamentais do QA>
 ```
 
 ### Proibições na delegação
@@ -104,23 +104,26 @@ O relato do implementador não substitui verificação objetiva. Ao receber o re
 4. **Respeito à autonomia:** não devolva uma solução válida apenas porque você teria organizado diferente. Retrabalho só acontece quando há quebra de regra, de invariante ou de critério de aceitação.
 5. **Bloqueio ou contestação:**
    - Se o implementador devolveu **bloqueio**, decida o ponto em aberto (ou pergunte ao humano se for decisão cara/ambígua) e retome o trabalho com o esclarecimento.
-   - Se devolveu **contestação fundamentada** a um achado de revisão, verifique a evidência diretamente no código ou documentação (ver `ia/revisao.md`).
+   - Se devolveu **contestação fundamentada** a um achado de revisão ou defeito de QA, verifique a evidência diretamente no código, requisito ou documentação (ver `ia/revisao.md` e `ia/validacao-qa.md`).
 6. **Subida de nível / falha recorrente:** se um implementador falhar por falta de capacidade ou repetir o mesmo erro técnico após feedback claro, suba um nível de executor com instância nova e o diagnóstico do que falhou. Em `executor-avancado`, reveja a abordagem ou escale ao humano.
 
 ---
 
-## 6. Validar e acionar revisão
+## 6. Validar, revisar e acionar QA
 
-1. **Checagens completas (`ia/fatos.md`):** rode a suíte completa aplicável (tipos, lint, formato, testes, build) no estado integrado final. Não repita checagens idênticas no mesmo estado sem mudança.
-2. **Validação prática do produto:** proporcional ao risco — verifique interface visível, fluxos principais e caminhos de erro (entrada inválida, acesso negado, estado vazio).
-   - **Quando o terminal não tiver acesso a dispositivo, emulador ou navegador visual** (comum em apps mobile ou ambientes headless): execute toda a bateria automatizada disponível (testes unitários, de componentes/integração, typecheck e build) e **registre explicitamente o que ficou pendente de conferência visual ou tátil pelo humano** para declarar na entrega. Nunca finja que verificou uma tela que não pôde observar.
-3. **Critério de risco para revisão independente:** acione `ia/revisao.md` sempre que houver qualquer um destes sinais:
+Execute as validações nesta ordem para garantir qualidade estrutural antes de investir tempo no ambiente vivo:
+
+1. **Checagens completas (`ia/fatos.md`):** rode a suíte completa aplicável (formato, lint, tipos, testes, build) no estado integrado final. Não repita checagens idênticas no mesmo estado sem mudança.
+2. **Revisão independente caixa-branca (`ia/revisao.md`):** acione o `revisor` sempre que houver qualquer um destes sinais de risco técnico ou estrutural:
    - mudança estrutural ou fundação de que outras partes vão depender;
    - dado persistido, migração, contrato compartilhado ou rota/API pública;
    - autenticação, autorização, segurança, pagamento ou exclusão de dados;
    - alteração em dependências, configuração de checagens ou caminho protegido;
    - mudança extensa ou atravessando múltiplas camadas/apps;
    - tarefa que exigiu subida de nível ou mais de uma tentativa para estabilizar.
+3. **Validação caixa-preta viva (`ia/validacao-qa.md`):** prepare ou confirme o ambiente executável atualizado (conforme `ia/fatos.md` e `README.md`) e acione o `qa` com um **Charter em linguagem 100% de produto** sempre que a entrega criar ou alterar comportamento observável por usuário final ou consumidor externo (tela, fluxo, visual/UX, correção de bug de produto, contrato público de API ou comportamento de CLI).
+   - **Dispensa:** mudanças puramente internas sem impacto comportamental observável (refatoração interna, lint/tipagem, testes unitários isolados, CI).
+   - **Ambiente inoperável:** se o ambiente não puder ser operado pelas ferramentas disponíveis (ex.: app mobile exigindo dispositivo físico sem emulador ou integração externa sem sandbox), não faça validação improvisada nem finja aprovação — **registre explicitamente em `Validação de QA pendente`** para declarar na entrega ao humano.
 4. **Atualização factual (somente se aplicável):** se a entrega criou, moveu ou removeu uma **capacidade de produto, bloco reutilizável ou integração macro**, atualize em 1 linha a seção correspondente do Mapa de Capacidades (`ia/mapa.md` ou `ia/mapas/<escopo>.md`) — sem descrever código.
 
 ---
@@ -133,11 +136,11 @@ Estruture a entrega de forma limpa e sem ruído:
 - **Destaques obrigatórios (apenas os que ocorreram):**
   - escolhas relevantes de produto ou arquitetura feitas sem especificação prévia, com justificativa;
   - caminhos protegidos alterados (com o motivo de cada um);
-  - **alerta de revisão**, se a tarefa passou de 2 ciclos de revisão (informando quantos ciclos levou e o diagnóstico);
-  - **validação visual/interativa pendente**, quando o ambiente de terminal não permitiu abrir tela, emulador ou dispositivo real;
-  - pendências graves vistas fora do escopo (como pergunta com recomendação);
+  - **alerta de revisão ou QA**, se a tarefa passou de 2 ciclos no `revisor` ou no `qa` (informando qual etapa, quantos ciclos levou e o diagnóstico);
+  - **validação de QA pendente**, quando o ambiente vivo não pôde ser operado pelas ferramentas disponíveis (explicando o motivo e o que conferir);
+  - pendências graves vistas fora do escopo (de `De passagem:` do `revisor` ou `Observações:` do `qa`, como pergunta com recomendação) e eventuais observações relevantes de UX fora do escopo;
   - qualquer item não verificado ou proposta de ajuste na pipeline aguardando aprovação.
-- **Última linha:** como o resultado foi verificado (checagens executadas e validação prática realizada).
+- **Última linha:** como o resultado foi verificado (checagens determinísticas executadas, revisão caixa-branca e validação viva de QA realizadas).
 
 **Não inclua na entrega:** narrativa passo a passo do processo, lista exaustiva de arquivos já visível no `git diff`, defeitos já corrigidos internamente ou achados descartados.
 

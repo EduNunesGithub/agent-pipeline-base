@@ -11,7 +11,7 @@ Este protocolo guia a IA que vai adotar a pipeline em um projeto destino — nov
 Antes de fazer perguntas ao humano, inspecione o repositório destino (sem modificar nada):
 
 1. Verifique se é um **projeto novo** (repositório vazio ou apenas com metadados iniciais) ou um **projeto existente** (já há código, manifestos ou configurações).
-2. Se for existente, identifique rapidamente: linguagens, frameworks, versões instaladas nos manifestos, gerenciador de pacotes, estrutura de pastas (app único vs. monorepo), ferramentas de lint/formatação/testes, CI e instruções de agentes já existentes (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`).
+2. Se for existente, identifique rapidamente: linguagens, frameworks, versões instaladas nos manifestos, gerenciador de pacotes, estrutura de pastas (app único vs. monorepo), ferramentas de lint/formatação/testes, como a aplicação roda localmente (servidor, Docker, emulador, OpenAPI/CLI), CI e instruções/MCPs de agentes já existentes (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`).
 3. Não faça ao humano perguntas que o repositório já responde.
 
 ---
@@ -24,8 +24,8 @@ Conduza **uma rodada objetiva** de perguntas agrupadas (com opções e recomenda
 | :--- | :--- |
 | **Produto e escopo** | O que o projeto resolve, se é app único ou monorepo, e quais módulos ou apps nascem agora |
 | **Stacks e arquitetura** | Linguagens, frameworks, bancos/ORMs, bibliotecas-chave (como estilização no Mobile, adapter HTTP e ORM no NestJS) e restrições de plataforma |
-| **Qualidade e convenções** | Preferências fortes de estilo, ferramentas de lint/formatação/testes, idioma do código vs. interface/documentação e ambiente local (como Docker) |
-| **Ferramentas de IA** | Quais ferramentas o humano usa no projeto (Claude Code, Codex, Antigravity ou outra) e quais modelos atuais devem mapear para `executor-rapido`, `executor-padrao`, `executor-avancado` e `revisor` |
+| **Qualidade e convenções** | Preferências fortes de estilo, ferramentas de lint/formatação/testes, idioma do código vs. interface/documentação, ambiente local (como Docker) e como a aplicação é executada/acessada para validação viva de QA (Web, Mobile, API ou CLI) |
+| **Ferramentas de IA** | Quais ferramentas o humano usa no projeto (Claude Code, Codex, Antigravity ou outra), quais modelos atuais devem mapear para `executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor` e `qa`, e qual ferramenta/MCP de interação ao vivo o `qa` usará (ex.: Playwright MCP, browser nativo, Maestro/Appium MCP ou cliente HTTP/CLI) |
 | **Restrições críticas** | Requisitos de segurança, compliance, integrações sensíveis ou partes legadas intocáveis |
 
 - Se o humano já respondeu parte disso no pedido inicial, não repita a pergunta.
@@ -38,7 +38,7 @@ Conduza **uma rodada objetiva** de perguntas agrupadas (com opções e recomenda
 Esta etapa é **obrigatória nos dois modos** — tanto na adoção genérica quanto na adoção com templates prontos.
 
 1. **Consulte a documentação oficial atual** de cada framework, runtime e ferramenta principal na versão que será adotada (ou já instalada no projeto existente).
-2. **Consulte também a documentação atual das ferramentas de IA escolhidas** (Claude Code, Codex, Antigravity ou outra) para confirmar formato de configuração, carregamento hierárquico de `AGENTS.md`, subagentes e nomes válidos de modelos.
+2. **Consulte também a documentação atual das ferramentas de IA escolhidas** (Claude Code, Codex, Antigravity ou outra) para confirmar formato de configuração, carregamento hierárquico de `AGENTS.md`, subagentes, restrição de ferramentas/MCPs para isolamento do `qa` e nomes válidos de modelos.
 3. **Se estiver usando templates de `templates/`:** leia `templates/README.md` e cada camada aplicável, mas **reavalie criticamente** toda regra e convenção:
    - Alguma biblioteca recomendada evoluiu, mudou API ou foi substituída por recurso nativo do framework?
    - Alguma ferramenta passou a suportar `.ts` (ou perdeu suporte) na versão atual?
@@ -59,7 +59,7 @@ Antes de criar ou alterar qualquer arquivo no destino, apresente um resumo objet
 1. **Arquitetura da pipeline no destino:** quais camadas e arquivos/subpastas de `ia/regras/` serão materializados e como o contexto será isolado (projeto único vs. `AGENTS.md` aninhados em monorepo).
 2. **Adaptações, mesclagens e revisões críticas:** ajustes feitos em relação aos templates (por evolução de versão, substituição de regras universais ou poda pelo linter) — ou, no modo genérico, o conjunto de regras e ferramentas propostas.
 3. **Checagens determinísticas e caminhos protegidos:** quais comandos entram como portão obrigatório e quais caminhos ficam declarados como protegidos em `ia/fatos.md`.
-4. **Mapeamento de agentes e modelos:** os 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`) e o `revisor`, nos adaptadores das ferramentas escolhidas, com os modelos/esforços confirmados.
+4. **Mapeamento de agentes, modelos e isolamento de QA:** os 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`), o `revisor` (caixa-branca) e o `qa` (caixa-preta) nos adaptadores das ferramentas escolhidas, com modelos/esforços confirmados, ferramentas/MCPs de interação ao vivo e bloqueios de leitura/edição de código aplicados ao `qa`.
 5. **Em projeto existente — choques de convenção:** lista de padrões consistentes já presentes no código que divergem das regras propostas, pedindo escolha para cada um:
    - adotar a regra e registrar o código antigo como dívida; ou
    - adaptar a regra ao padrão já consolidado no projeto.
@@ -87,9 +87,11 @@ Materialize **apenas** o que o projeto usa (nunca copie templates de stacks não
     ├── implementador.md       # De `nucleo/implementador.md`
     ├── revisor.md             # De `nucleo/revisor.md`
     ├── revisao.md             # De `nucleo/revisao.md`
+    ├── qa.md                  # De `nucleo/qa.md`
+    ├── validacao-qa.md        # De `nucleo/validacao-qa.md`
     ├── protecao.md            # De `nucleo/protecao.md`
     ├── manutencao.md          # De `nucleo/manutencao.md`
-    ├── fatos.md               # Preenchido com fatos conferidos do destino
+    ├── fatos.md               # Preenchido com fatos, checagens, ambiente de QA e protegidos do destino
     ├── pendencias.md          # Começa vazio (ou com migrações de dívida aprovadas)
     ├── mapa.md                # (ou `ia/mapas/<escopo>.md` em monorepos)
     └── regras/                # Arquivos ou subpastas coesas por assunto/escopo
@@ -128,7 +130,8 @@ Antes de dar a adoção como concluída, confira todos os itens:
 - [ ] Nenhum template de stack não utilizada foi copiado para o destino.
 - [ ] Todos os caminhos, títulos e IDs de regras citados entre os arquivos existem e batem exatamente.
 - [ ] `.claude/settings.json` (se adotado) não contém regras `Edit(...)` em `permissions.ask`.
-- [ ] Os adaptadores adotados (`.claude/`, `.codex/`, `.agents/`) estão espelhados nos mesmos 4 agentes e com modelos válidos confirmados.
+- [ ] Os adaptadores adotados (`.claude/`, `.codex/`, `.agents/`) estão espelhados nos mesmos 5 agentes (`executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor`, `qa`) e com modelos válidos confirmados.
+- [ ] O agente `qa` está isolado de ferramentas de leitura/busca/edição de código nos adaptadores adotados, conectado à ferramenta/MCP de interação ao vivo aplicável e com o espelho operacional do contrato sincronizado com `ia/qa.md`.
 - [ ] O Mapa de Capacidades materializado no destino contém apenas capacidades reais (sem a seção `## Modelo de referência` com exemplos fictícios).
-- [ ] `ia/fatos.md` lista apenas comandos testados e os caminhos protegidos do projeto (incluindo as pastas das ferramentas de IA adotadas), e teve `Estado da pipeline` atualizado de `em adoção` para `em uso`.
+- [ ] `ia/fatos.md` lista apenas comandos testados, os dados reais de `Ambiente de QA (validação viva)` (sem segredos) e os caminhos protegidos do projeto (incluindo as pastas das ferramentas de IA adotadas), e teve `Estado da pipeline` atualizado de `em adoção` para `em uso`.
 - [ ] As checagens completas do projeto passam no estado final.

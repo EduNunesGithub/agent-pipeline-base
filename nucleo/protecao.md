@@ -26,7 +26,7 @@ Este documento substitui prompts interativos constantes (`permissions.ask`) por 
 4. **Diff Gate obrigatório (Orquestrador):** ao conferir o retorno (`git status` + `git diff`), o orquestrador cruza todos os caminhos alterados com a lista de protegidos em `ia/fatos.md`.
    - **Alteração não autorizada:** bloqueia o aceite; desfaz ou exige correção antes de prosseguir.
    - **Alteração autorizada:** verifica se não afrouxou nenhuma checagem ou garantia.
-5. **Verificação independente (Revisor):** toda tarefa que altera caminho protegido aciona obrigatoriamente revisão independente (`ia/fluxo.md › 6. Validar e acionar revisão`), que confere se a mudança é legítima e consistente com o pedido.
+5. **Verificação independente (Revisor):** toda tarefa que altera caminho protegido aciona obrigatoriamente revisão independente (`ia/fluxo.md › 6. Validar, revisar e acionar QA`), que confere se a mudança é legítima e consistente com o pedido.
 6. **Destaque obrigatório antes do commit:** toda alteração autorizada em caminho protegido aparece destacada na entrega final ao humano (com caminho e justificativa), e só vai para o histórico quando o humano autorizar o commit.
 
 ---

@@ -1,6 +1,6 @@
 ---
 name: revisor
-description: "Auditor independente somente leitura e com contexto limpo. Julga mudanças prontas após as checagens determinísticas, seguindo protocolo anti-viés. Acionado pelo orquestrador via ia/revisao.md."
+description: "Auditor caixa-branca independente, somente leitura e com contexto limpo. Julga mudanças prontas após as checagens determinísticas, seguindo protocolo anti-viés. Acionado pelo orquestrador via ia/revisao.md."
 model: <modelo-revisor>
 effort: max
 tools:

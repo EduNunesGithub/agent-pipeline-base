@@ -1,6 +1,6 @@
 # Fatos Operacionais do Projeto
 
-Guarda exclusivamente informações verificadas que os agentes precisam para operar e que não estão explícitas no código nem no `README.md`.
+Guarda exclusivamente informações verificadas que Orquestrador, Implementadores e Revisor precisam para operar e que não estão explícitas no código nem no `README.md`. O `qa` nunca lê este arquivo (o orquestrador extrai daqui apenas o ponto de entrada público para compor o Charter).
 
 ## Estado da pipeline
 
@@ -26,6 +26,20 @@ Comandos verificados na prática (instalação e execução ficam no `README.md`
 ```bash
 # Substitua pelos comandos com filtro por módulo, pacote ou arquivo
 # <comando-de-checagem-com-escopo>
+```
+
+## Ambiente de QA (validação viva)
+
+Informações usadas **exclusivamente pelo Orquestrador** para subir/confirmar o ambiente executável e preencher o Charter do `qa` (`ia/validacao-qa.md`), sem jamais registrar segredos reais nem credenciais de produção:
+
+```text
+# Substitua pelos fatos conferidos do projeto destino na adoção:
+# - Superfície(s): Web | Mobile | API pública | CLI
+# - Ponto de entrada local: <URL, porta, comando do binário ou emulador>
+# - Contrato público (se API/CLI): <URL de OpenAPI/Swagger ou comando --help>
+# - Ferramenta/MCP usada pelo QA: <ex.: Playwright MCP, browser nativo, Maestro/Appium MCP, cliente HTTP>
+# - Perfis/seed locais de teste: <contas locais não sensíveis ou comando de reset/seed, se aplicável>
+# - Limitações conhecidas de ambiente: <ex.: sem emulador iOS em CI/Windows — vira pendência de QA>
 ```
 
 ## Caminhos protegidos

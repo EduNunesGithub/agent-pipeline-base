@@ -24,7 +24,7 @@ Antes de materializar qualquer template no projeto destino (`ADOCAO.md › Etapa
 
 | Camada | Pasta | O que cobre | Quando compor |
 | :--- | :--- | :--- | :--- |
-| **Camada 0** | `nucleo/` | Papéis, leis, fluxo, revisão anti-viés, proteção, mapa de capacidades e princípios universais | Sempre |
+| **Camada 0** | `nucleo/` | Papéis, leis, fluxo, revisão caixa-branca anti-viés, validação caixa-preta (QA), proteção, mapa de capacidades e princípios universais | Sempre |
 | **Camada 1 · Ecossistema** | `templates/ecossistemas/typescript/` | Tipagem estrita, configs em `.ts`, estilo, ESLint/Perfectionist/Prettier/Knip e Zod base | Todo projeto TypeScript |
 | **Camada 1 · Arquitetura** | `templates/ecossistemas/monorepo-ts/` | `pnpm` + Turborepo, fronteiras `apps/` vs. `packages/`, `packages/contracts` e contexto isolado por app | Todo monorepo TypeScript |
 | **Camada 2 · Web** | `templates/stacks/nextjs-web/` | Next.js App Router, React 19, TanStack (Query/Form/Table), Zod e regras visuais Web | Apps frontend Next.js |

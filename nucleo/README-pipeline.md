@@ -8,8 +8,9 @@ Esta pasta (`ia/`) organiza como os agentes de IA planejam, implementam, revisam
 2. Perguntas e explicações são respondidas diretamente, sem delegação.
 3. Pedidos que mudam código são delegados de forma sequencial a um **Implementador** com nível adequado à complexidade (`executor-rapido`, `executor-padrao` ou `executor-avancado`).
 4. O implementador tem autonomia real para pesquisar o código (partindo do Mapa de Capacidades), decidir como implementar dentro das regras, escrever testes e rodar checagens.
-5. O orquestrador confere o resultado, executa as checagens completas e, quando há risco, aciona o **Revisor** independente (contexto limpo, até 5 ciclos com triagem obrigatória após o ciclo 2).
-6. A entrega lista de forma direta o que mudou, eventuais escolhas relevantes, caminhos protegidos alterados e como o trabalho foi verificado. Commits só acontecem quando você pedir.
+5. O orquestrador confere o resultado, executa as checagens completas e, quando há risco técnico ou estrutural, aciona o **Revisor** caixa-branca independente (contexto limpo, até 5 ciclos com triagem obrigatória após o ciclo 2).
+6. Sempre que houver mudança observável no produto (tela, fluxo, visual, API pública ou CLI), o orquestrador prepara o ambiente rodando e aciona o **QA** caixa-preta independente (cego ao código, testando como usuário/consumidor real em até 3 ciclos com triagem obrigatória após o ciclo 2).
+7. A entrega lista de forma direta o que mudou, eventuais escolhas relevantes, caminhos protegidos alterados e como o trabalho foi verificado. Commits só acontecem quando você pedir.
 
 ## Onde encontrar cada coisa
 
@@ -18,7 +19,7 @@ Esta pasta (`ia/`) organiza como os agentes de IA planejam, implementam, revisam
 | Como instalar, rodar e checar o projeto | `README.md` na raiz |
 | Regras carregadas em toda sessão | `AGENTS.md` na raiz (e nos apps/pacotes, se monorepo) |
 | Quais funcionalidades já existem (sem descrever código) | `ia/mapa.md` (ou `ia/mapas/`) |
-| Comandos operacionais e lista de caminhos protegidos | `ia/fatos.md` |
+| Comandos operacionais, ambiente de QA e caminhos protegidos | `ia/fatos.md` |
 | Regras técnicas e convenções do projeto | `ia/regras/` |
 | Pendências reais fora do escopo atual | `ia/pendencias.md` |
 | Configurações das ferramentas de IA adotadas | `.claude/`, `.codex/` ou `.agents/` |
@@ -31,11 +32,13 @@ ia/
 ├── README.md          # Este guia humano
 ├── fluxo.md           # Ciclo de trabalho do Orquestrador
 ├── implementador.md   # Contrato e autonomia do Implementador
-├── revisor.md         # Contrato anti-viés do Revisor
-├── revisao.md         # Protocolo de ciclos, alerta pós-ciclo 2 e anti-oscilação
+├── revisor.md         # Contrato caixa-branca anti-viés do Revisor
+├── revisao.md         # Protocolo de revisão, alerta pós-ciclo 2 e anti-oscilação
+├── qa.md              # Contrato caixa-preta Sênior do QA (cego ao código)
+├── validacao-qa.md    # Protocolo de validação viva, Charter de QA e convergência
 ├── protecao.md        # Proteção de arquivos sensíveis sem interrupções de permissão
 ├── manutencao.md      # Controle anti-inchaço, padrão de escrita e manutenção
-├── fatos.md           # Checagens, comandos conferidos e caminhos protegidos
+├── fatos.md           # Checagens, ambiente de QA, comandos conferidos e caminhos protegidos
 ├── pendencias.md      # Itens adiados ou defeitos fora de escopo
 ├── mapa.md            # Catálogo macro de capacidades (ou pasta `mapas/` em monorepo)
 └── regras/            # Regras técnicas organizadas em arquivos ou subpastas coesas
@@ -48,5 +51,5 @@ ia/
 
 ## Sinais de saúde
 
-- **Saudável:** entregas limpas, poucos ciclos de revisão, implementadores decidindo o "como" sem devoluções triviais, `ia/` quase imóvel entre tarefas.
-- **Sinal de alerta:** orquestrador editando código de produto ou listando arquivos exatos na delegação; tarefas passando de 2 ciclos de revisão com frequência; arquivos em `ia/regras/` misturando assuntos desconexos ou repetindo o que o linter já garante; Mapa de Capacidades começando a descrever funções ou assinaturas.
+- **Saudável:** entregas limpas, poucos ciclos de revisão e de QA, implementadores decidindo o "como" sem devoluções triviais, bugs encontrados pelo QA virando testes automatizados de regressão e `ia/` quase imóvel entre tarefas.
+- **Sinal de alerta:** orquestrador editando código de produto, listando arquivos exatos na delegação ou fazendo QA manual ad-hoc no lugar do `qa`; Charter de QA vazando caminhos de arquivo ou jargão interno; tarefas passando de 2 ciclos de revisão ou QA com frequência (ou ping-pong `Revisor ↔ QA`); arquivos em `ia/regras/` misturando assuntos desconexos ou repetindo o que o linter já garante; Mapa de Capacidades começando a descrever funções ou assinaturas.

@@ -27,7 +27,7 @@ O orquestrador **nunca** cria, amplia ou edita regras, alertas, checklists ou gu
 
 Quando houver um gatilho real de melhoria ou reparo, aplique **o primeiro remédio que resolve a causa raiz**, nesta ordem estrita:
 
-1. **Nada:** foi um erro isolado que as checagens ou a revisão já pegaram. Não mexa na pipeline.
+1. **Nada:** foi um erro isolado que as checagens, a revisão ou o QA já pegaram. Não mexa na pipeline.
 2. **Menos texto:** a regra já existe, mas estava ambígua, duplicada, obsoleta ou contraditória. Reescreva de forma mais clara ou apague o excesso.
 3. **Checagem determinística ou código:** se uma ferramenta estática (linter, compilador ou teste de arquitetura) puder recusar o erro sem exceção caso a caso, proponha criar a checagem e **pode ou remova o texto** da regra.
 4. **Reposicionamento:** a regra existia, mas não estava no escopo certo (não foi lida no momento certo). Ajuste o roteamento em `AGENTS.md` (raiz ou do app/pacote), sem duplicar texto.

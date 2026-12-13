@@ -1,6 +1,6 @@
-# Protocolo de Revisão e Convergência
+# Protocolo de Revisão Caixa-Branca e Convergência
 
-Este protocolo governa quando e como o orquestrador aciona o `revisor`, como captura snapshots limpos entre ciclos, como arbitra achados e contestações e como impede oscilações em até 5 ciclos.
+Este protocolo governa quando e como o orquestrador aciona o `revisor`, como captura snapshots limpos entre ciclos, como arbitra achados e contestações, como executa reauditorias cirúrgicas após correções de QA e como impede oscilações em até 5 ciclos.
 
 ---
 
@@ -74,7 +74,7 @@ Escolhas declaradas:
 
 Base da mudança:
 <Ciclo 1: referência da base inicial + arquivos modificados/novos>
-<Ciclos 2 a 5: rode `git diff <tree-anterior> <tree-atual>` para inspecionar exclusivamente as correções>
+<Ciclos 2 a 5 ou reauditoria pós-QA: rode `git diff <tree-anterior> <tree-atual>` para inspecionar exclusivamente as correções>
 
 Escopo de regras:
 - <arquivos de ia/regras/ aplicáveis aos arquivos modificados>
@@ -134,3 +134,10 @@ Se a mudança **não for aprovada ao fim do ciclo 2** (antes de iniciar o ciclo 
 - A cada ciclo a partir do 3º, o conjunto de bloqueios reais precisa **diminuir** (ou migrar apenas para uma regressão pontual nova e comprovada no diff do ciclo).
 - **Corte imediato de loop:** se o mesmo achado permanecer aberto sem progresso real por **2 ciclos consecutivos**, ou se o diff oscilar entre estados anteriores, interrompa imediatamente antes mesmo do ciclo 5 e entregue `Parcial.` com diagnóstico completo ao humano.
 - **Teto absoluto (Ciclo 5):** se ainda restar bloqueio confirmado após o ciclo 5, encerre sem tentar um 6º ciclo, registre o ponto de parada em `ia/pendencias.md` e entregue `Parcial.` ao humano com causa raiz e recomendação.
+
+### 5.3 Reauditoria cirúrgica após correção de QA
+
+Quando o `qa` (`ia/validacao-qa.md`) reprovar uma entrega e o implementador corrigir o código:
+
+- Se a tarefa já passou por revisão ou a correção tocou área da matriz de risco (`ia/fluxo.md › 6. Validar, revisar e acionar QA`), capture o snapshot antes e depois da correção e acione o `revisor` **exclusivamente sobre `git diff <tree-anterior> <tree-atual>`**, sem reabrir código já aprovado.
+- **Trava anti-ping-pong (`Revisor ↔ QA`):** se uma correção exigida pelo `revisor` reintroduzir defeito de `qa` (ou vice-versa), trate imediatamente como conflito estrutural entre regra e requisito de produto — interrompa e escale ao humano em vez de oscilar entre os dois agentes.
