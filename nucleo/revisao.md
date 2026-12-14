@@ -17,16 +17,16 @@ Este protocolo governa quando e como o orquestrador aciona o `revisor`, como cap
 
 Para isolar exatamente o que mudou entre um ciclo de revisão e o próximo **sem criar commits intermediários, sem usar stash e sem tocar `.git/index` nem o working tree**, o orquestrador captura um hash de árvore Git (`<tree-hash>`) usando um índice temporário fora do repositório. Esse mecanismo registra arquivos rastreados alterados, arquivos novos ainda não rastreados e remoções.
 
-Capture um snapshot ao final do estado auditado (`<tree-anterior>`, logo antes de mandar corrigir) e outro após o implementador finalizar a correção (`<tree-atual>`):
+Capture um snapshot ao final do estado auditado (`<tree-anterior>`, logo antes de mandar corrigir) e outro após o implementador finalizar a correção (`<tree-atual>`). Se o working tree já começar com alterações prévias não relacionadas antes da tarefa, capture também `<tree-0>` antes da primeira delegação para isolar o diff exato do Ciclo 1 (`git diff <tree-0> <tree-1>`).
 
 **Bash / Zsh (Linux e macOS):**
 
 ```bash
 tmp_idx="/tmp/pipeline-rev-$$"
+trap 'rm -f "$tmp_idx"' EXIT
 rm -f "$tmp_idx"
 GIT_INDEX_FILE="$tmp_idx" git add -A
 tree_hash=$(GIT_INDEX_FILE="$tmp_idx" git write-tree)
-rm -f "$tmp_idx"
 echo "$tree_hash"
 ```
 
@@ -73,7 +73,7 @@ Escolhas declaradas:
 - <decisões relevantes tomadas em aberto e caminhos protegidos autorizados, com motivo>
 
 Base da mudança:
-<Ciclo 1: referência da base inicial + arquivos modificados/novos>
+<Ciclo 1: referência da base inicial + arquivos modificados/novos, ou `git diff <tree-0> <tree-1>` se o working tree já começou com alterações prévias>
 <Ciclos 2 a 5 ou reauditoria pós-QA: rode `git diff <tree-anterior> <tree-atual>` para inspecionar exclusivamente as correções>
 
 Escopo de regras:
@@ -137,7 +137,7 @@ Se a mudança **não for aprovada ao fim do ciclo 2** (antes de iniciar o ciclo 
 
 ### 5.3 Reauditoria cirúrgica após correção de QA
 
-Quando o `qa` (`ia/validacao-qa.md`) reprovar uma entrega e o implementador corrigir o código:
+Quando o `qa` (`ia/validacao-qa.md`) reprovar uma entrega e o implementador corrigir o código (após confirmação de encerramento da escrita, Diff Gate e checagens completas de `ia/fatos.md`):
 
 - Se a tarefa já passou por revisão ou a correção tocou área da matriz de risco (`ia/fluxo.md › 6. Validar, revisar e acionar QA`), capture o snapshot antes e depois da correção e acione o `revisor` **exclusivamente sobre `git diff <tree-anterior> <tree-atual>`**, sem reabrir código já aprovado.
-- **Trava anti-ping-pong (`Revisor ↔ QA`):** se uma correção exigida pelo `revisor` reintroduzir defeito de `qa` (ou vice-versa), trate imediatamente como conflito estrutural entre regra e requisito de produto — interrompa e escale ao humano em vez de oscilar entre os dois agentes.
+- **Trava anti-ping-pong (`Revisor ↔ QA`):** se uma correção exigida pelo `revisor` reintroduzir defeito de `qa` (ou vice-versa), trate imediatamente como conflito estrutural entre regra e requisito de produto — **pare imediatamente** e escale ao humano em vez de oscilar entre os dois agentes.

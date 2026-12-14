@@ -31,18 +31,7 @@ Tudo o que a delegação não fixou como critério obrigatório de produto ou in
 
 ## 3. Protegidos e limites de escrita
 
-- **Pipeline intocável:** nunca crie ou edite arquivos ou pastas da governança de agentes:
-
-```text
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-.claude/**
-.codex/**
-.agents/**
-.agent/**
-ia/**
-```
+- **Pipeline intocável:** nunca crie ou edite arquivos ou pastas da governança de agentes listados em `AGENTS.md` / `ia/fatos.md` (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/`).
 
 - **Caminhos protegidos (`ia/fatos.md`):** só altere um caminho protegido se ele estiver explicitamente listado em `Protegidos autorizados` na delegação. Se perceber que a solução exige mexer em um protegido não autorizado, pare e devolva o bloqueio explicando o porquê.
 - **Git somente leitura:** use apenas comandos de consulta que não alteram índice, histórico ou working tree:
@@ -69,7 +58,7 @@ Antes de devolver, preserve o que já for seguro e coerente — não adivinhe o 
 
 Antes de encerrar, execute e inspecione seu próprio trabalho:
 
-1. Rode as checagens do escopo definidas em `ia/fatos.md` e nos critérios de aceitação (lint, formatação, tipos, testes relevantes) e corrija tudo o que falhar por erro de código — sem jamais suprimir avisos ou afrouxar testes. Se uma checagem falhar por bloqueio real de infraestrutura, permissão, rede ou ferramenta ausente, não afrouxe a checagem nem invente contorno no código: devolva `Situação: bloqueio` com o diagnóstico objetivo.
+1. Rode as checagens do escopo definidas em `ia/fatos.md` e nos critérios de aceitação (lint, formatação, tipos, testes relevantes) e corrija tudo o que falhar por erro de código — sem suprimir avisos ou afrouxar testes. Em bloqueio real de infraestrutura, permissão, rede ou ferramenta ausente, devolva `Situação: bloqueio` com o diagnóstico objetivo sem contornar no código (`AGENTS.md` Lei 1).
 2. Releia seu `git diff` completo e a lista de arquivos novos contra as regras do escopo:
    - nenhuma dívida imitada ou solução duplicada;
    - nenhuma alteração acidental em arquivo fora do escopo ou protegido não autorizado;

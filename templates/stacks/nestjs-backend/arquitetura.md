@@ -109,7 +109,7 @@ Inicialize a aplicação com Fastify (salvo decisão diferente na sondagem), hab
 
 ### NST-06 · Variáveis de ambiente validadas com Zod no boot
 
-Toda variável de ambiente é validada via schema Zod no carregamento do módulo de configuração e exposta de forma tipada por um serviço dedicado. Leituras diretas de ambiente espalhadas pelo código são proibidas (`U-03`).
+Toda variável de ambiente é validada via schema Zod no carregamento do módulo de configuração e exposta de forma tipada por um serviço dedicado. Leituras diretas de ambiente espalhadas pelo código são proibidas. Esta regra substitui `U-03` no escopo da API.
 
 - **Como aplicar:**
   - Passe a função de validação baseada em Zod na configuração do `@nestjs/config` em `src/config/`.

@@ -18,7 +18,7 @@ Use sempre primitivos do Base UI quando existir componente equivalente na biblio
 
 Para transições de componentes Base UI, use primeiro os mecanismos documentados pela própria biblioteca. Para os demais movimentos, utilize Motion preservando foco, ciclo de montagem e desmontagem e preferência por movimento reduzido.
 
-- **Verificação:** revisão independente e validação visual.
+- **Verificação:** revisão independente e validação de QA.
 
 > **Por quê:** evita duas camadas de animação competindo pelo ciclo de vida dos componentes e protege usuários sensíveis a movimento.
 
@@ -118,13 +118,13 @@ Mantenha as classes utilitárias inline no próprio elemento seguindo a ordem of
 
 ---
 
-### VIS-09 · Texto em português do Brasil e estado nunca só por cor
+### VIS-09 · Estado nunca comunicado apenas por cor e textos de acessibilidade em pt-BR
 
-Todo texto exibido ao usuário é escrito em português do Brasil, e todo estado visual da interface é comunicável por pelo menos um sinal complementar além da cor.
+Todo estado visual da interface é comunicável por pelo menos um sinal complementar além da cor, e todos os textos visíveis ou de acessibilidade seguem `TS-07` em português do Brasil.
 
 - **Quando se aplica:**
-  - Textos visíveis e de acessibilidade: rótulos, placeholders, validações, erros, títulos, metadados, `alt` e `aria-label`.
   - Estados visuais: ativo, selecionado, desabilitado, erro, sucesso e alerta (sempre combinando cor com ícone, rótulo, marcador ou peso tipográfico).
+  - Textos de interface e acessibilidade: rótulos, placeholders, validações, erros, títulos, metadados, `alt` e `aria-label`.
 - **Verificação:** checagem de acessibilidade e revisão independente.
 
-> **Por quê:** garante comunicação consistente com o público e acessibilidade real para pessoas com daltonismo ou leitores de tela.
+> **Por quê:** garante acessibilidade real para pessoas com daltonismo ou leitores de tela e comunicação consistente em português do Brasil.

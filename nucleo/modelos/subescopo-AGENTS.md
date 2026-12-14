@@ -4,10 +4,13 @@ Complementa o `AGENTS.md` da raiz apenas para arquivos dentro deste diretório. 
 
 ## Regras e mapa deste escopo
 
-- **Regras da stack:** `ia/regras/<escopo>/` (ou `ia/regras/<arquivo-da-stack>.md`)
-- **Regras base compartilhadas:** `ia/regras/base/` (ou `ia/regras/base.md`)
-- **Mapa de capacidades local:** `ia/mapas/<escopo>.md`
-- **Mapa de módulos compartilhados:** `ia/mapas/compartilhado.md`
+Leia apenas os arquivos aplicáveis ao gatilho da tarefa (não carregue arquivos especializados fora do escopo alterado):
+
+| Gatilho | Arquivo |
+| :--- | :--- |
+| Toda alteração de código neste escopo | `ia/regras/base/` (ou `ia/regras/base.md`) + `ia/regras/<escopo>/<arquitetura-ou-codigo>.md` |
+| Descoberta antes de criar ou alterar módulo | `ia/mapas/<escopo>.md` e `ia/mapas/compartilhado.md` |
+| <!-- Na adoção, separe arquivos especializados por gatilho — ex.: `visual.md` (UI/estilos), `bibliotecas.md` (dependências), `ferramentas.md` (lint/configs/Docker), `tanstack.md` (queries/forms/tabelas) --> | |
 
 ## Fronteira de contexto
 

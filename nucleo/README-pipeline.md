@@ -52,4 +52,11 @@ ia/
 ## Sinais de saúde
 
 - **Saudável:** entregas limpas, poucos ciclos de revisão e de QA, implementadores decidindo o "como" sem devoluções triviais, bugs encontrados pelo QA virando testes automatizados de regressão e `ia/` quase imóvel entre tarefas.
-- **Sinal de alerta:** orquestrador editando código de produto, listando arquivos exatos na delegação ou improvisando QA sem autorização no lugar do `qa`; Charter de QA vazando caminhos de arquivo, jargão interno ou prescrição de ferramenta; adaptador de `qa` sem via operacional ativa ou divergindo de `ia/fatos.md`; entrega marcada como `Concluído.` irrestrito com QA pendente ou critérios obrigatórios sem evidência viva; tarefas passando de 2 ciclos de revisão ou QA com frequência (ou ping-pong `Revisor ↔ QA`); arquivos em `ia/regras/` misturando assuntos desconexos ou repetindo o que o linter já garante; Mapa de Capacidades começando a descrever funções ou assinaturas.
+- **Sinal de alerta:**
+  - orquestrador editando código de produto, listando arquivos exatos na delegação ou improvisando QA sem autorização;
+  - Charter de QA vazando caminhos de arquivo, jargão interno ou prescrição de ferramenta;
+  - adaptador de `qa` duplicando `ia/qa.md`, sem via operacional ativa ou divergindo de `ia/fatos.md`;
+  - entrega marcada como `Concluído.` irrestrito com QA pendente ou critérios obrigatórios sem evidência viva;
+  - tarefas passando de 2 ciclos de revisão ou QA com frequência (ou ping-pong `Revisor ↔ QA`);
+  - arquivos em `ia/regras/` misturando assuntos desconexos ou repetindo o que o linter já garante;
+  - Mapa de Capacidades começando a descrever funções ou assinaturas.

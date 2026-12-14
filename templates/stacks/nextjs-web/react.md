@@ -134,17 +134,7 @@ Componentes visuais não invocam diretamente hooks de efeito colateral, assinatu
 
 ---
 
-### RCT-05 · Testes unitários colados ao código
-
-Todo teste unitário de unidade Web vive na mesma pasta do arquivo testado e valida comportamento observável em vez de detalhes privados de implementação.
-
-- **Verificação:** execução da suíte Vitest e conferência na revisão.
-
-> **Por quê:** manter implementação e teste lado a lado evita testes esquecidos e mantém ambos sincronizados a cada alteração.
-
----
-
-### RCT-06 · Condicionais e marcação visual inline no JSX
+### RCT-05 · Condicionais e marcação visual inline no JSX
 
 Mantenha verificações condicionais de exibição e blocos de marcação diretamente inline no JSX onde produzem efeito, em vez de espalhar variáveis locais de fragmentos JSX, funções auxiliares de renderização ou flags descartáveis antes do `return`.
 

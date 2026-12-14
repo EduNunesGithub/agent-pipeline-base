@@ -123,7 +123,7 @@ Toda tela respeita áreas seguras do dispositivo, comportamento de teclado em fo
 - **Como aplicar:**
   - Utilize áreas seguras via `react-native-safe-area-context` e controle de teclado adequado em telas com entrada de texto.
   - Quando a diferença entre plataformas for extensa, separe a implementação em arquivos específicos de plataforma (`.ios.tsx` e `.android.tsx`) em vez de empilhar condicionais complexas.
-- **Verificação:** validação em iOS e Android (ou declaração de pendência visual quando o terminal não tiver emulador) e revisão independente.
+- **Verificação:** validação de QA em iOS e Android (ou parecer `Parcial.` / pendência quando o ambiente não dispuser de emulador) e revisão independente.
 
 > **Por quê:** dimensões fixas quebram em dispositivos com entalhes, barras gestuais do Android ou teclados com sugestões.
 

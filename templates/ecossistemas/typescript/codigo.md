@@ -37,14 +37,9 @@ Todo arquivo de configuração executável usa extensão TypeScript. É proibido
     - `prettier.config.ts`
     - `vitest.config.ts`
     - `knip.ts`
-  - Configurações de framework e bundler suportadas:
-    - `next.config.ts`
-    - `app.config.ts`
-    - `metro.config.ts` (nas versões de SDK que oferecem suporte nativo)
+  - Configurações de framework e bundler cuja versão instalada ofereça suporte nativo a TypeScript.
 - **Exceções:**
-  - Ferramentas cuja documentação oficial da versão instalada exige formato estático ou não suporta TypeScript:
-    - arquivos JSON puros (`tsconfig.json`, `turbo.json`, `nest-cli.json`, `biome.json`);
-    - configurações JavaScript obrigatórias (como `babel.config.js`, quando necessário).
+  - Ferramentas cuja documentação oficial da versão instalada exige formato estático (arquivos JSON puros como `tsconfig.json`) ou JavaScript obrigatório (detalhado na camada da stack adotada, quando houver).
   - Quando uma ferramenta aceitar apenas JavaScript, prefira `.mjs` sobre `.js`, salvo se exigir CommonJS.
 - **Verificação:** checagem estática de extensões de configuração e revisão independente.
 
@@ -134,7 +129,7 @@ Arquivos e pastas autorais usam exclusivamente letras minúsculas separadas por 
 - **Como aplicar:**
   - **Nomes de arquivos e pastas:** formato `kebab-case`.
   - **Identificadores no código** (variáveis, funções, classes, tipos, chaves e rotas técnicas): inglês.
-  - **Documentação e textos exibidos ao usuário:** português do Brasil.
+  - **Documentação e textos exibidos ao usuário ou tecnologias assistivas:** português do Brasil.
 - **Exceções:**
   - Nomes impostos por ferramenta, framework ou contrato externo (como `README.md`, `AGENTS.md`, `Dockerfile` ou chaves de APIs de terceiros).
 - **Verificação:** regra de nomenclatura no linter e revisão independente.

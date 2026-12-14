@@ -11,7 +11,7 @@ Este documento substitui prompts interativos constantes (`permissions.ask`) por 
 | Categoria | Exemplos | Mecanismo de proteção |
 | :--- | :--- | :--- |
 | **Ação destrutiva ou irreversível** | `git push --force`, `git reset --hard`, `git clean -fd`, apagar banco de produção | Bloqueio duro (`permissions.deny` no Claude Code e política de sandbox/contrato no Codex e no Antigravity) |
-| **Arquivos da pipeline** | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.agents/`, `.agent/`, `ia/` | Contrato estrito: subagentes nunca editam; orquestrador só altera sob as regras de `ia/manutencao.md` |
+| **Arquivos da pipeline** | Arquivos e pastas de governança listados em `AGENTS.md` / `ia/fatos.md` (`AGENTS.md`, `ia/`, pastas de adaptadores) | Contrato estrito: subagentes nunca editam; orquestrador só altera sob as regras de `ia/manutencao.md` |
 | **Caminhos protegidos do projeto** | Manifestos/locks, configs de checagem e framework, CI/CD, infra/Docker, schema/migrações de banco, segurança/auth | Lista declarativa em `ia/fatos.md` + autorização explícita na delegação + Diff Gate + Revisão + destaque na entrega |
 
 ---

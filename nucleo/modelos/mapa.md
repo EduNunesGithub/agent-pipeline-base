@@ -2,13 +2,7 @@
 
 Índice macro do que já existe na aplicação para descoberta rápida antes de implementar. Em monorepos, crie um mapa dedicado por app ou pacote em `ia/mapas/<escopo>.md`, adaptando as seções ao escopo.
 
-**Regras invioláveis deste mapa:**
-
-- **Formato fixo por item:** nome em negrito, propósito em 1 frase curta e pasta de entrada entre parênteses.
-- **Granularidade macro:** 1 linha por capacidade de produto, bloco reutilizável ou integração relevante, apontando apenas para a pasta de entrada.
-- **Zero documentação de código:** é **proibido** descrever assinaturas, parâmetros, tipos, props, fluxos internos, detalhes de implementação ou listar arquivos internos.
-- **Uso obrigatório:** consulte este mapa apenas para saber *se algo parecido já existe* e *em qual pasta olhar* — e então inspecione o código real antes de reutilizar, adaptar ou criar algo novo.
-- **Manutenção mínima:** atualizado apenas quando uma capacidade macro nasce, muda de pasta raiz ou é removida.
+**Regras do mapa:** 1 linha por capacidade macro (``**Nome** — propósito em 1 frase. (`pasta/`)``); **zero** código, assinaturas, tipos, fluxos internos ou arquivos individuais; use apenas para localizar a pasta e inspecione o código real antes de criar/reusar; atualize apenas quando uma capacidade macro nasce, muda de pasta raiz ou é removida.
 
 ## Modelo de referência
 

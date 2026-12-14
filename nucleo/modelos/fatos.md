@@ -37,9 +37,9 @@ Informações usadas **exclusivamente pelo Orquestrador** para preparar e restau
 # - Superfície(s): Web | Mobile | API pública | CLI
 # - Ponto de entrada local: <URL, porta, comando do binário ou ambiente/emulador local>
 # - Contrato público (se API/CLI): <URL de contrato/OpenAPI ou comando --help>
-# - Meios de interação e isolamento por ferramenta de IA:
-#     - <ferramenta-1>: <meio operacional seguro verificado — ex.: navegador/plugin nativo, controle nativo de interface, MCP configurado ou ferramenta de superfície/dispositivo/HTTP/CLI> · isolamento: <técnico + contextual + contratual | contextual + contratual>
-#     - <ferramenta-2>: <meio operacional seguro verificado> · isolamento: <técnico + contextual + contratual | contextual + contratual>
+# - Meios de interação por ferramenta de IA:
+#     - <ferramenta-1>: <meio operacional seguro verificado — ex.: navegador/plugin nativo, controle nativo de interface, MCP configurado ou ferramenta de superfície/dispositivo/HTTP/CLI>
+#     - <ferramenta-2>: <meio operacional seguro verificado>
 # - Preparação e restauração de estado: <como preparar estado limpo, descartável ou restaurável antes do QA e restaurar ao estado inicial ao final>
 # - Perfis ou dados locais de teste: <contas ou perfis descartáveis não sensíveis, se aplicável>
 # - Interferências conhecidas de build: <ex.: sobreposições visuais de desenvolvimento no build local, se houver>

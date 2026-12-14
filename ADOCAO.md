@@ -25,7 +25,7 @@ Conduza **uma rodada objetiva** de perguntas agrupadas (com opções e recomenda
 | **Produto e escopo** | O que o projeto resolve, se é app único ou monorepo, e quais módulos ou apps nascem agora |
 | **Stacks e arquitetura** | Linguagens, frameworks, bancos/ORMs, bibliotecas-chave (como estilização no Mobile, adapter HTTP e ORM no NestJS) e restrições de plataforma |
 | **Qualidade e convenções** | Preferências fortes de estilo, ferramentas de lint/formatação/testes, idioma do código vs. interface/documentação, ambiente local (como Docker) e como a aplicação é executada/acessada para validação viva de QA (Web, Mobile, API ou CLI) |
-| **Ferramentas de IA** | Quais ferramentas o humano usa no projeto (Claude Code, Codex, Antigravity ou outra), quais modelos atuais devem mapear para `executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor` e `qa`, e quais meios seguros de interação com a aplicação rodando já estão disponíveis nativamente em cada ferramenta adotada (capacidade nativa de navegador/plugin, controle nativo de interface/computador, MCP/plugin já configurado ou ferramenta de superfície/dispositivo/HTTP/CLI) — sondando sempre os meios nativos antes de propor a instalação de MCPs ou ferramentas extras |
+| **Ferramentas de IA** | Ferramentas usadas no projeto (Claude Code, Codex, Antigravity ou outra), modelos para `executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor` e `qa`, e meios seguros de interação já disponíveis nativamente em cada ferramenta (navegador/plugin nativo, controle de interface, MCP configurado ou terminal/HTTP/CLI) — sempre sondando meios nativos antes de propor extras |
 | **Restrições críticas** | Requisitos de segurança, compliance, integrações sensíveis ou partes legadas intocáveis |
 
 - Se o humano já respondeu parte disso no pedido inicial, não repita a pergunta.
@@ -38,7 +38,7 @@ Conduza **uma rodada objetiva** de perguntas agrupadas (com opções e recomenda
 Esta etapa é **obrigatória nos dois modos** — tanto na adoção genérica quanto na adoção com templates prontos.
 
 1. **Consulte a documentação oficial atual** de cada framework, runtime e ferramenta principal na versão que será adotada (ou já instalada no projeto existente).
-2. **Consulte também a documentação atual das ferramentas de IA escolhidas** (Claude Code, Codex, Antigravity ou outra) para confirmar formato de configuração, carregamento hierárquico de `AGENTS.md`, subagentes, capacidades nativas de interação, bloqueio cirúrgico de ferramentas para isolamento proporcional do `qa` (sem paralisar sua via operacional) e nomes válidos de modelos.
+2. **Consulte também a documentação atual das ferramentas de IA escolhidas** (Claude Code, Codex, Antigravity ou outra) para confirmar formato de configuração, carregamento hierárquico de `AGENTS.md`, subagentes, capacidades nativas de interação do `qa`, acesso de leitura a `ia/qa.md` e nomes válidos de modelos.
 3. **Se estiver usando templates de `templates/`:** leia `templates/README.md` e cada camada aplicável, mas **reavalie criticamente** toda regra e convenção:
    - Alguma biblioteca recomendada evoluiu, mudou API ou foi substituída por recurso nativo do framework?
    - Alguma ferramenta passou a suportar `.ts` (ou perdeu suporte) na versão atual?
@@ -59,7 +59,7 @@ Antes de criar ou alterar qualquer arquivo no destino, apresente um resumo objet
 1. **Arquitetura da pipeline no destino:** quais camadas e arquivos/subpastas de `ia/regras/` serão materializados e como o contexto será isolado (projeto único vs. `AGENTS.md` aninhados em monorepo).
 2. **Adaptações, mesclagens e revisões críticas:** ajustes feitos em relação aos templates (por evolução de versão, substituição de regras universais ou poda pelo linter) — ou, no modo genérico, o conjunto de regras e ferramentas propostas.
 3. **Checagens determinísticas e caminhos protegidos:** quais comandos entram como portão obrigatório e quais caminhos ficam declarados como protegidos em `ia/fatos.md`.
-4. **Mapeamento de agentes, modelos e prontidão operacional de QA:** os 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`), o `revisor` (caixa-branca) e o `qa` (caixa-preta) nos adaptadores das ferramentas escolhidas, com modelos/esforços confirmados, meios seguros de interação escolhidos **por adaptador** (priorizando capacidades nativas já disponíveis antes de propor MCPs ou ferramentas extras; adaptadores diferentes podem usar meios diferentes sob o mesmo contrato), bloqueios cirúrgicos aplicados e o **nível efetivo de isolamento** (`técnico + contextual + contratual` ou `contextual + contratual`) a registrar em `ia/fatos.md`.
+4. **Mapeamento de agentes, modelos e prontidão operacional de QA:** os 3 níveis de executores (`executor-rapido`, `executor-padrao`, `executor-avancado`), o `revisor` (caixa-branca) e o `qa` (caixa-preta) nos adaptadores das ferramentas escolhidas, com modelos/esforços confirmados e meios seguros de interação escolhidos **por adaptador** (priorizando capacidades nativas antes de propor extras; adaptadores diferentes podem usar meios diferentes sob o mesmo contrato `ia/qa.md`) a registrar em `ia/fatos.md`.
 5. **Em projeto existente — choques de convenção:** lista de padrões consistentes já presentes no código que divergem das regras propostas, pedindo escolha para cada um:
    - adotar a regra e registrar o código antigo como dívida; ou
    - adaptar a regra ao padrão já consolidado no projeto.
@@ -94,14 +94,14 @@ Materialize **apenas** o que o projeto usa (nunca copie templates de stacks não
     ├── fatos.md               # Preenchido com fatos, checagens, ambiente de QA e protegidos do destino
     ├── pendencias.md          # Começa vazio (ou com migrações de dívida aprovadas)
     ├── mapa.md                # (ou `ia/mapas/<escopo>.md` em monorepos)
-    └── regras/                # Arquivos ou subpastas coesas por assunto/escopo
+    └── regras/                # De `nucleo/principios-universais.md` + templates aplicáveis (mesclados/podados por assunto)
 ```
 
 ### 5.2 Organização em monorepos (ou projetos multi-stack)
 
 - Organize `ia/regras/` em **arquivos ou subpastas coesas por escopo e assunto** (por exemplo, `ia/regras/base/`, `ia/regras/api/` e `ia/regras/mobile/`), sem fundir assuntos distintos em um único arquivo extenso apenas para reduzir o número de arquivos.
 - Crie um Mapa de Capacidades por escopo em `ia/mapas/` (por exemplo, `compartilhado.md`, `api.md`, `mobile.md`), estruturado em seções semânticas conforme `nucleo/modelos/mapa.md`.
-- Crie `AGENTS.md` (e `CLAUDE.md` importando `@AGENTS.md`, se usar Claude Code) na raiz de cada app ou pacote relevante a partir de `nucleo/modelos/subescopo-AGENTS.md`, apontando apenas para as regras, o mapa e os comandos daquele escopo.
+- Crie `AGENTS.md` (e `CLAUDE.md` importando `@AGENTS.md`, se usar Claude Code) na raiz de cada app ou pacote relevante a partir de `nucleo/modelos/subescopo-AGENTS.md`, apontando para o mapa, comandos e arquivos de regras **por gatilho** (evitando carregar `visual.md`, `bibliotecas.md`, `ferramentas.md` ou `tanstack.md` em tarefas que não tocam essas frentes).
 
 ### 5.3 Cuidados em projeto novo
 
@@ -131,8 +131,8 @@ Antes de dar a adoção como concluída, confira todos os itens:
 - [ ] Todos os caminhos, títulos e IDs de regras citados entre os arquivos existem e batem exatamente.
 - [ ] `.claude/settings.json` (se adotado) não contém regras `Edit(...)` em `permissions.ask`.
 - [ ] Os adaptadores adotados (`.claude/`, `.codex/`, `.agents/`) estão espelhados nos mesmos 5 agentes (`executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor`, `qa`), com modelos válidos confirmados e sem fixar no texto dos adaptadores instruções de ferramenta externa que divirjam de `ia/fatos.md`.
-- [ ] Em cada adaptador adotado, o agente `qa` aplica bloqueio cirúrgico (mutação do repositório bloqueada e busca/leitura dedicada de código bloqueada onde suportado sem quebrar a operação ou a inspeção de capturas próprias), mantém via operacional ativa e tem o espelho operacional do contrato sincronizado com `ia/qa.md`.
-- [ ] **Verificação operacional viva mínima do QA:** em cada adaptador adotado, foi confirmado na prática (sem depender de scripts de validação) que o perfil `qa` consegue observar e interagir com a superfície alvo — ou, em projeto novo ainda sem superfície executável, ficou registrado o compromisso de executar essa verificação assim que a superfície inicial subir.
+- [ ] Em cada adaptador adotado, o agente `qa` aponta diretamente para a fonte única `ia/qa.md` (sem duplicar o contrato no adaptador) e mantém acesso às ferramentas necessárias para ler `ia/qa.md` e operar a aplicação real.
+- [ ] **Verificação operacional viva mínima do QA:** em cada adaptador adotado, foi confirmado na prática (sem depender de scripts de validação) que o perfil `qa` consegue ler `ia/qa.md` e observar/interagir com a superfície alvo — ou, em projeto novo ainda sem superfície executável, ficou registrado o compromisso de executar essa verificação assim que a superfície inicial subir.
 - [ ] O Mapa de Capacidades materializado no destino contém apenas capacidades reais (sem a seção `## Modelo de referência` com exemplos fictícios).
-- [ ] `ia/fatos.md` lista apenas comandos testados, os dados reais de `Ambiente de QA (validação viva)` — incluindo meios de interação por adaptador, nível efetivo de isolamento, preparação/restauração de estado e eventuais interferências de build ou limitações de ambiente (sem segredos) — e os caminhos protegidos do projeto (incluindo as pastas das ferramentas de IA adotadas), e teve `Estado da pipeline` atualizado de `em adoção` para `em uso`.
+- [ ] `ia/fatos.md` lista apenas comandos testados, os dados reais de `Ambiente de QA (validação viva)` — incluindo meios de interação por adaptador, preparação/restauração de estado e eventuais interferências de build ou limitações de ambiente (sem segredos) — e os caminhos protegidos do projeto (incluindo as pastas das ferramentas de IA adotadas), e teve `Estado da pipeline` atualizado de `em adoção` para `em uso`.
 - [ ] As checagens completas do projeto passam no estado final.
