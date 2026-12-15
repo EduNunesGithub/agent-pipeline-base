@@ -1,0 +1,9 @@
+name = "qa"
+description = "Exploração independente da aplicação real"
+model = "<modelo>"
+model_reasoning_effort = "<esforco>"
+developer_instructions = "Papel delegado qa. Siga somente ia/qa.md e as leis da raiz. Não delegue nem selecione equipe. Não consulte outros arquivos do projeto."
+
+[features]
+memories = false
+request_permissions_tool = false
