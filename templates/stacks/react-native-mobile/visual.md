@@ -23,7 +23,7 @@ Cores, tipografia, raios, sombras e espaçamentos vêm exclusivamente dos tokens
 Todo controle interativo e elemento relevante declara propriedades nativas de acessibilidade, respeita área mínima de toque e acompanha o escalonamento dinâmico de fonte do sistema.
 
 - **Como aplicar:**
-  - Propriedades nativas esperadas conforme o papel do elemento: `accessibilityRole`, `accessibilityLabel`, `accessibilityState` e `accessibilityHint` (quando agregar contexto real), com rótulos, erros, alertas nativos e descrições de acessibilidade em português do Brasil (`TS-07`).
+  - Propriedades nativas esperadas conforme o papel do elemento: `accessibilityRole`, `accessibilityLabel`, `accessibilityState` e `accessibilityHint` (quando agregar contexto real), em português do Brasil (`TS-07` e `MOB-V04`).
   - Garanta área mínima tocável equivalente a `44x44pt`.
 - **Área tocável maior que o visual:**
   - O tamanho visual do controle segue o design, mesmo abaixo de `44pt` (como controles de `40pt`). Nunca aumente o visual só para atingir a área mínima.
@@ -43,7 +43,17 @@ Estados visuais da interface sempre combinam cor com outro sinal perceptível (c
 
 > Por quê: pessoas com daltonismo ou usando o aparelho sob luz solar forte precisam distinguir estados com segurança.
 
-### MOB-V04 · Consistência na estilização escolhida e animações na UI thread
+### MOB-V04 · Texto exibido ao usuário, alertas nativos e acessibilidade em pt-BR
+
+Todo texto visível ou lido por tecnologias assistivas no aplicativo mobile é escrito em português do Brasil natural e direto, alinhado a `TS-07`.
+
+- **Quando se aplica:**
+  - Rótulos, botões, mensagens de validação, estados vazios, erros, alertas nativos e descrições de acessibilidade (`accessibilityLabel` e `accessibilityHint`).
+- **Verificação:** revisão independente.
+
+> Por quê: assegura comunicação natural e coerente no aplicativo e em leitores de tela nativos mesmo com identificadores de código em inglês.
+
+### MOB-V05 · Consistência na estilização escolhida e animações na UI thread
 
 Siga exclusivamente a biblioteca de estilização definida na sondagem de adoção (`MOB-B01`), sem misturar estilos inline avulsos fora do padrão acordado. Para animações e gestos interativos, utilize recursos nativos na UI thread respeitando movimento reduzido.
 
@@ -54,7 +64,7 @@ Siga exclusivamente a biblioteca de estilização definida na sondagem de adoç�
 
 > Por quê: misturar estratégias de estilo fragmenta o design system, e animações na UI thread garantem fluidez nativa sem travar a thread JavaScript.
 
-### MOB-V05 · Classes Tailwind inline compostas com `twMerge`
+### MOB-V06 · Classes Tailwind inline compostas com `twMerge`
 
 Em projetos que adotam estilização baseada em Tailwind (`Uniwind` ou `NativeWind`), mantenha as classes utilitárias inline no próprio elemento seguindo a ordem oficial do Tailwind e combine classes condicionais ou recebidas por prop exclusivamente com `tailwind-merge` (`twMerge`).
 

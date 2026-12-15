@@ -46,7 +46,7 @@ A pipeline não usa tetos numéricos arbitrários de linhas, pois cortes artific
 - **Arquivos em `ia/regras/`:** organizados por assunto e escopo coeso (por exemplo, `ia/regras/base/`, `ia/regras/api/`, `ia/regras/mobile/`), em arquivos finos em vez de misturar camadas diferentes num único documento extenso.
 - **Poda contínua:** sempre que uma regra virar checagem automática sem exceção ou perder objeto, remova-a. Nunca sacrifique clareza para economizar linhas, nem mantenha texto redundante.
 - **Mapa de Capacidades:** granularidade macro (1 linha por capacidade e pasta de entrada), particionado por app ou pacote em monorepos.
-- **Paridade entre adaptadores (`.claude/`, `.codex/`, `.agents/`):** todos os adaptadores adotados mantêm os mesmos 5 subagentes (`executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor`, `qa`), apontam o `qa` diretamente para a fonte única `ia/qa.md` (sem duplicar o contrato no adaptador), refletem os modelos e esforços registrados em `ia/fatos.md › Provedores configurados` e preservam via operacional verificada para o `qa` (registrada em `ia/fatos.md › Ambiente de QA`). Nunca fixe no texto de um adaptador instruções exclusivas de ferramenta externa que possam divergir de `ia/fatos.md`; qualquer alteração de meio operacional ou configuração revisa todos os adaptadores adotados em conjunto.
+- **Paridade entre adaptadores (`.claude/`, `.codex/`, `.agents/`):** todos os adaptadores adotados mantêm os mesmos 5 subagentes (`executor-rapido`, `executor-padrao`, `executor-avancado`, `revisor`, `qa`), apontam o `qa` diretamente para a fonte única `ia/qa.md` (sem duplicar o contrato no adaptador), refletem os modelos e esforços registrados em `ia/fatos.md › Provedores configurados` e preservam via operacional verificada e nível efetivo de isolamento do `qa` registrados em `ia/fatos.md › Ambiente de QA`. Nunca fixe no texto de um adaptador instruções exclusivas de ferramenta externa que possam divergir de `ia/fatos.md`; qualquer alteração de meio operacional, isolamento efetivo ou configuração revisa todos os adaptadores adotados em conjunto.
 
 ## 4. Padrão de escrita em texto puro
 
@@ -68,4 +68,4 @@ Mesmo diante de falha recorrente, leve como proposta ao humano em múltipla esco
 - adicione nova obrigação, altere o rigor de uma regra existente ou remova uma regra;
 - transforme em dívida código que hoje cumpre as regras;
 - altere as bibliotecas acordadas ou `AGENTS.md › Leis invioláveis`;
-- altere provedores, modelos, esforços, ferramentas ou permissões nos adaptadores (`.claude/`, `.codex/`, `.agents/`) ou em `ia/fatos.md › Provedores configurados` fora de acordo explícito.
+- altere provedores, modelos, esforços, ferramentas, permissões ou o nível efetivo de isolamento do `qa` nos adaptadores (`.claude/`, `.codex/`, `.agents/`) ou em `ia/fatos.md` fora de acordo explícito.

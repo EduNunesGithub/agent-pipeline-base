@@ -78,7 +78,7 @@ Antes de criar ou alterar qualquer arquivo no destino, apresente um resumo objet
 1. **Arquitetura de `ia/`:** camadas e arquivos/subpastas de `ia/regras/`, isolamento de contexto (app único vs. `AGENTS.md` aninhados em monorepo) e mapeamento por gatilho.
 2. **Revisões críticas e podas:** ajustes em relação aos templates por evolução da stack, substituições entre camadas e regras podadas por checagem determinística.
 3. **Checagens e protegidos:** comandos do portão obrigatório, normalização LF em `.gitattributes` e lista inicial de caminhos protegidos em `ia/fatos.md`.
-4. **Provedores, modelos, esforços e QA:** mapeamento final dos 5 agentes em cada provedor adotado, meios seguros de interação do `qa` por provedor (priorizando meios nativos) e eventuais diferenças reais de bloqueio de escrita entre provedores.
+4. **Provedores, modelos, esforços e QA:** mapeamento final dos 5 agentes em cada provedor adotado, meios seguros de interação e nível efetivo de isolamento do `qa` por provedor (`técnico + contextual + contratual` ou `contextual + contratual`, priorizando meios nativos e ativando bloqueios técnicos compatíveis com a operação viva).
 5. **Choques de convenção (projeto existente):** para cada padrão consolidado no código que diverge de uma regra proposta, apresente pergunta em múltipla escolha com recomendação: adotar a regra e registrar o código antigo como dívida, ou adaptar a regra ao padrão já consolidado.
 
 Só avance para a Etapa 6 após aprovação explícita do humano.
@@ -153,5 +153,5 @@ Confira todos os itens antes de concluir a adoção:
 - [ ] Em cada adaptador adotado, o `qa` aponta diretamente para a fonte única `ia/qa.md` e mantém acesso operacional funcional para ler `ia/qa.md` e operar a aplicação real.
 - [ ] **Verificação operacional viva mínima do QA:** confirmado na prática em cada adaptador adotado que o `qa` lê `ia/qa.md` e consegue observar/interagir com a superfície alvo — ou, em projeto novo ainda sem superfície executável, registrado o compromisso de executar essa conferência assim que a superfície inicial subir.
 - [ ] O Mapa de Capacidades lista apenas capacidades reais (sem `## Modelo de referência`).
-- [ ] `ia/fatos.md` registra apenas comandos testados, provedores configurados, dados reais de `Ambiente de QA` (sem segredos) e caminhos protegidos, com `Estado da pipeline` atualizado de `em adoção` para `em uso`.
+- [ ] `ia/fatos.md` registra apenas comandos testados, provedores configurados (por provedor e por papel), dados reais de `Ambiente de QA` (meios verificados e nível efetivo de isolamento por provedor, sem segredos) e caminhos protegidos, com `Estado da pipeline` atualizado de `em adoção` para `em uso`.
 - [ ] As checagens completas do projeto passam no estado final.

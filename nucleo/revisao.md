@@ -139,7 +139,8 @@ Ação obrigatória após a triagem:
 
 ### 5.3 Reauditoria cirúrgica após correção de QA
 
-Quando o `qa` (`ia/validacao-qa.md`) reprovar a entrega e o implementador finalizar a correção (após encerramento confirmado da escrita, Diff Gate e checagens completas de `ia/fatos.md`):
+Quando o `qa` (`ia/validacao-qa.md`) reprovar a entrega, siga esta ordem cronológica estrita para isolar apenas o delta da correção:
 
-- Se a tarefa já passou por revisão ou a correção tocou área de risco de `ia/fluxo.md › 7. Validar, revisar e acionar QA`, capture `<tree-anterior>` e `<tree-atual>` e acione o `revisor` exclusivamente sobre `git diff <tree-anterior> <tree-atual>`, sem reabrir código já aprovado.
-- **Trava anti-ping-pong (`Revisor ↔ QA`):** se uma correção exigida pelo `revisor` reintroduzir defeito de `qa` (ou vice-versa), trate imediatamente como conflito estrutural entre regra e requisito de produto — pare e escale ao humano em múltipla escolha com recomendação em vez de oscilar entre os dois agentes.
+1. **Antes de enviar a correção ao implementador:** se a tarefa já passou por revisão ou a correção puder tocar área de risco de `ia/fluxo.md › 7. Validar, revisar e acionar QA`, capture `<tree-anterior>` (`2. Snapshot limpo entre ciclos`).
+2. **Depois da correção** (após encerramento confirmado da escrita, Diff Gate e checagens completas de `ia/fatos.md`): se a tarefa já passou por revisão ou a correção tocou área de risco, capture `<tree-atual>` e acione o `revisor` exclusivamente sobre `git diff <tree-anterior> <tree-atual>`, sem reabrir código já aprovado. Caso `<tree-anterior>` não tenha sido capturado antes porque a tarefa não havia passado por revisão e a correção passou a tocar área de risco, audite a entrega contra `<tree-0>` (ou referência base do repositório) para nunca gerar diff vazio.
+3. **Trava anti-ping-pong (`Revisor ↔ QA`):** se uma correção exigida pelo `revisor` reintroduzir defeito de `qa` (ou vice-versa), trate imediatamente como conflito estrutural entre regra e requisito de produto — pare e escale ao humano em múltipla escolha com recomendação em vez de oscilar entre os dois agentes.

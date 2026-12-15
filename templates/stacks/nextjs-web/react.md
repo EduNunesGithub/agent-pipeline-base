@@ -126,7 +126,18 @@ Componentes visuais não invocam diretamente hooks de efeito colateral, assinatu
 
 > Por quê: efeitos soltos são a principal fonte de bugs de ciclo de vida; encapsulados em hooks nomeados, ganham intenção explícita e podem ser testados isoladamente.
 
-### RCT-05 · Condicionais e marcação visual inline no JSX
+### RCT-05 · Testes unitários colados focados em comportamento observável
+
+Todo teste unitário de unidade Web vive na mesma pasta do arquivo testado (`RCT-01`) e valida obrigatoriamente comportamento observável em vez de detalhes privados de implementação.
+
+- **Como aplicar:**
+  - Interaja com componentes pela interface pública e pelos papéis acessíveis (como usuário real), nunca inspecionando estado interno ou chamadas privadas de implementação.
+  - Em funções puras de `domain/` e `shared/utils/`, valide contratos de entrada, saída e bordas relevantes.
+- **Verificação:** execução da suíte Vitest e revisão independente.
+
+> Por quê: testes focados em comportamento observável sobrevivem a refatorações internas sem falsos negativos e realmente falham quando o comportamento quebra.
+
+### RCT-06 · Condicionais e marcação visual inline no JSX
 
 Mantenha verificações condicionais de exibição e blocos de marcação diretamente inline no JSX onde produzem efeito, em vez de espalhar variáveis locais de fragmentos JSX, funções auxiliares de renderização ou flags descartáveis antes do `return`.
 

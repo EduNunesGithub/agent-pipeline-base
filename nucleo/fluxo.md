@@ -36,7 +36,8 @@ Antes de planejar ou executar qualquer trabalho que delegue ou altere o reposit�
 2. Leia `ia/fatos.md` e confira em `ia/pendencias.md` apenas o que toca o pedido (pendência só entra no escopo se o pedido a cobrir).
 3. Consulte o Mapa de Capacidades (`ia/mapa.md` ou `ia/mapas/`) para localizar a área geral sem varrer o repositório inteiro.
 4. **Não desenhe a implementação interna antes de delegar.** Explore apenas o mínimo necessário para identificar escopo, riscos, decisões caras e ambiguidades reais.
-5. Se a base já estiver quebrando algo de que o pedido depende, o necessário para cumprir o objetivo entra no escopo; quebras anteriores independentes não são falha do implementador e viram pergunta se afetarem o resultado.
+5. **Prontidão prévia de QA (comportamento observável):** se o pedido criar ou alterar comportamento observável (tela, fluxo, visual/UX, contrato público de API ou CLI), confira desde já em `ia/fatos.md › Ambiente de QA` e no provedor acordado na etapa 1 se o ambiente executável e o perfil `qa` estão operacionais. Diante de bloqueio ambiental ou de perfil, trate ou alinhe o encaminhamento em múltipla escolha com o humano antes de investir toda a implementação e revisão (`ia/validacao-qa.md › 1. Gatilho, independência e pré-requisitos`).
+6. Se a base já estiver quebrando algo de que o pedido depende, o necessário para cumprir o objetivo entra no escopo; quebras anteriores independentes não são falha do implementador e viram pergunta se afetarem o resultado.
 
 ---
 
@@ -171,7 +172,7 @@ Estruture a entrega de forma limpa, transparente e sem ruído:
   - **Implementação:** concluída | parcial | bloqueada *(indicar provedor/modelo se externo)*
   - **Checagens determinísticas:** aprovadas (`<comandos>`) | bloqueadas por ambiente | com falha
   - **Revisão caixa-branca:** aprovada (`<N>` ciclo(s)) | dispensada | parcial/bloqueada *(indicar provedor/modelo se externo)*
-  - **Validação de QA:** aprovada (`<N>` ciclo(s)) | cobertura parcial | contingência autorizada (`<autorização>`) | pendente | interrompida | dispensada (mudança interna) *(indicar provedor/modelo se externo)*
+  - **Validação de QA:** aprovada (`<N>` ciclo(s)) | cobertura parcial | contingência autorizada (`<autorização>`) | pendente | interrompida | dispensada (mudança interna) · nível efetivo de isolamento: `<técnico + contextual + contratual | contextual + contratual>` *(omitir nível quando dispensada; indicar provedor/modelo se externo)*
   - **Critérios sem evidência viva:** cada critério obrigatório ou cenário relevante não observado e o limite real (omita apenas quando todos tiveram evidência viva ou o QA foi dispensado).
 
 **Não inclua na entrega:** narrativa passo a passo do processo, lista exaustiva de arquivos já visível no `git diff`, defeitos corrigidos internamente ou achados descartados.

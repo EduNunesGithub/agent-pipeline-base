@@ -20,20 +20,21 @@ Acione o `qa` sempre que a entrega criar ou alterar comportamento observável:
 
 ### Independência do QA
 
-A independência do `qa` apoia-se em dois pilares obrigatórios, sem travas físicas que paralisem a operação viva:
+A independência do `qa` apoia-se em três pilares obrigatórios, sem travas físicas que paralisem a operação viva:
 
 1. **Contexto limpo:** instância nova (nativa ou em outro provedor via `ia/delegacao-externa.md`) que recebe apenas o Charter de produto, sem histórico de implementação, diffs ou revisão.
 2. **Fonte única do contrato (`ia/qa.md`):** o `qa` lê diretamente `ia/qa.md`, mantém acesso às ferramentas necessárias para operar a aplicação real (meios por provedor registrados em `ia/fatos.md › Ambiente de QA`) e cumpre o Véu Caixa-Preta — nunca consultando código-fonte, diffs, testes ou outros arquivos de `ia/`.
+3. **Bloqueios técnicos compatíveis com a operação viva:** sempre que o provedor e a superfície suportarem proteções técnicas contra mutação acidental do repositório ou acesso indevido sem impedir a leitura de `ia/qa.md` nem a operação da aplicação real (como bloquear ferramentas de escrita onde o provedor oferecer essa opção), ative-as. Nunca imponha restrições que travem a operação viva. Registre o nível efetivo de isolamento por provedor em `ia/fatos.md › Ambiente de QA` (`técnico + contextual + contratual` ou `contextual + contratual`).
 
 ### Pré-requisitos obrigatórios (nesta ordem)
 
 1. **Portão determinístico verde:** após o encerramento definitivo da escrita do implementador, todas as checagens completas de `ia/fatos.md` passaram.
 2. **Revisão caixa-branca aprovada (quando aplicável):** se a tarefa ativou algum sinal de risco de `ia/fluxo.md › 7. Validar, revisar e acionar QA`, o `revisor` emitiu `Aprovado.` antes do QA.
 3. **Ambiente vivo limpo ou restaurável (Orquestrador):** prepare e confirme a aplicação atualizada rodando em estado limpo, descartável ou restaurável (conforme `ia/fatos.md` e `README.md`), preservando dados pré-existentes. O `qa` nunca compila código nem sobe infraestrutura. Ao encerrar qualquer sessão de QA (inclusive `Parcial.` ou `Interrompido:`), **restaure o ambiente ao estado inicial**.
-4. **Indisponibilidade de ambiente ou do perfil `qa`:**
+4. **Indisponibilidade de ambiente ou do perfil `qa`:** a prontidão do ambiente e do perfil já deve ser conferida na abertura da tarefa (`ia/fluxo.md › 2. Entender o pedido`); se surgir bloqueio antes ou durante a etapa de QA:
    - **Ambiente inoperável:** se a aplicação não puder ser operada por nenhum meio disponível (ex.: hardware físico ausente ou integração externa sem sandbox), nunca simule aprovação — registre a pendência de QA com motivo objetivo e o que exige conferência humana.
    - **Perfil `qa` indisponível (com aplicação operável):** nunca desista silenciosamente nem improvise validação sem aviso. Pergunte ao humano em múltipla escolha com recomendação (`AGENTS.md › Comunicação com o humano`):
-     1. **Contingência autorizada:** rodar o mesmo Charter e o contrato `ia/qa.md` em instância limpa alternativa disponível (destacando a autorização na entrega);
+     1. **Contingência autorizada:** rodar o mesmo Charter e o contrato `ia/qa.md` em instância limpa alternativa disponível, declarando de antemão ao humano o nível efetivo de isolamento (`contextual + contratual`, sem as garantias técnicas do perfil especializado) e destacando a autorização e esse nível na entrega;
      2. **Ajustar adaptador ou ambiente** antes de validar (com aprovação prévia se tocar arquivo da pipeline);
      3. **Registrar pendência de QA** e entregar como `Parcial.`.
 5. **Instância nova, neutra e cega.**
@@ -106,12 +107,12 @@ Ao receber `Reprovar:`, atue como árbitro técnico e de produto:
    - enquadra-se literalmente em não bloqueio de `ia/qa.md › 3. Protocolo anti-viés` (Trava 3); ou
    - decorreu comprovadamente apenas de latência ou limite da ferramenta de interação (neste caso, o cenário vai para `Não observado / bloqueado:` se não puder ser observado com fidelidade).
    - Na dúvida, não descarte: envie ao implementador para corrigir ou contestar.
-2. **Envio ao implementador:** repasse apenas os sintomas comportamentais (ID, onde, passos, esperado, observado e evidência), sem ditar causa raiz nem alteração em código. O implementador corrige pela causa raiz e cobre com teste automatizado de regressão sempre que testável (`ia/implementador.md › 6. Revisão, defeitos de QA e contestação fundamentada`).
+2. **Snapshot prévio e envio ao implementador:** antes de enviar a correção ao implementador, se a tarefa já passou por revisão ou a correção puder tocar área de risco de `ia/fluxo.md › 7. Validar, revisar e acionar QA`, capture `<tree-anterior>` (`ia/revisao.md › 2. Snapshot limpo entre ciclos`). Em seguida, repasse ao implementador apenas os sintomas comportamentais (ID, onde, passos, esperado, observado e evidência), sem ditar causa raiz nem alteração em código. O implementador corrige pela causa raiz e cobre com teste automatizado de regressão sempre que testável (`ia/implementador.md › 6. Revisão, defeitos de QA e contestação fundamentada`).
 3. **Contestação fundamentada:** confira a prova do implementador na fonte citada:
    - prova sólida: aceite a contestação e encerre o item;
    - ambiguidade real de produto: pergunte ao humano em múltipla escolha com recomendação em vez de forçar novo ciclo;
    - defesa insuficiente: devolva apontando o ponto não resolvido.
-4. **Validação pós-correção e reauditoria:** após encerramento definitivo da escrita da correção, execute Diff Gate, checagens completas (`ia/fatos.md`) e, quando aplicável, a reauditoria cirúrgica com trava anti-ping-pong definida em `ia/revisao.md › 5.3 Reauditoria cirúrgica após correção de QA`.
+4. **Validação pós-correção e reauditoria:** após encerramento definitivo da escrita da correção, execute Diff Gate, checagens completas (`ia/fatos.md`) e, quando aplicável, capture `<tree-atual>` e acione a reauditoria cirúrgica sobre `git diff <tree-anterior> <tree-atual>` com trava anti-ping-pong definida em `ia/revisao.md › 5.3 Reauditoria cirúrgica após correção de QA`.
 5. **Ambiente atualizado antes do reteste:** confirme que o ambiente rodando reflete a build corrigida em estado limpo antes de abrir o ciclo seguinte.
 6. **Itens `Observações:`:** confirme defeito real grave fora do escopo e registre em `ia/pendencias.md`, levando ao humano na entrega em múltipla escolha com recomendação. Melhorias legítimas de UX fora do escopo podem aparecer em uma linha breve na entrega, sem bloquear.
 

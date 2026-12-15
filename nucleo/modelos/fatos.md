@@ -15,15 +15,18 @@ Preencha na adoção após consultar a documentação oficial vigente de cada pr
 ```text
 # Substitua pelos valores confirmados com o humano na adoção:
 # - Provedores adotados: <lista de provedores instalados e adotados no projeto>
-# - Matriz padrão de papéis:
-#     - Orquestrador: <provedor-padrao> · modelo: <modelo-acordado> · esforço: <esforco-acordado>
-#     - executor-rapido (Nível 1): <provedor-padrao> · modelo: <modelo-acordado> · esforço: <esforco-acordado>
-#     - executor-padrao (Nível 2): <provedor-padrao> · modelo: <modelo-acordado> · esforço: <esforco-acordado>
-#     - executor-avancado (Nível 3): <provedor-padrao> · modelo: <modelo-acordado> · esforço: <esforco-acordado>
-#     - revisor: <provedor-padrao> · modelo: <modelo-acordado> · esforço: <esforco-acordado>
-#     - qa: <provedor-padrao> · modelo: <modelo-acordado> · esforço: <esforco-acordado>
-# - Observações de configuração por provedor (ex.: onde esforço é aplicado quando o arquivo do subagente não possui campo próprio):
-#     - <provedor>: <observação factual verificada>
+# - Padrão da conversa: <provedor padrão da sessão ou combinação padrão entre provedores>
+# - Configuração por provedor adotado (modelo e esforço acordados por papel):
+#     - <provedor-1>:
+#         - Orquestrador: modelo <modelo-acordado> · esforço <esforco-acordado>
+#         - executor-rapido (Nível 1): modelo <modelo-acordado> · esforço <esforco-acordado>
+#         - executor-padrao (Nível 2): modelo <modelo-acordado> · esforço <esforco-acordado>
+#         - executor-avancado (Nível 3): modelo <modelo-acordado> · esforço <esforco-acordado>
+#         - revisor: modelo <modelo-acordado> · esforço <esforco-acordado>
+#         - qa: modelo <modelo-acordado> · esforço <esforco-acordado>
+#         - Observação técnica (ex.: esforço sem campo próprio no arquivo do subagente): <fato verificado>
+#     - <provedor-2>:
+#         - (mesma estrutura para os 6 papéis e eventual observação técnica)
 ```
 
 ## Checagens obrigatórias
@@ -61,9 +64,9 @@ Informações usadas exclusivamente pelo Orquestrador para preparar e restaurar 
 # - Superfície(s): Web | Mobile | API pública | CLI
 # - Ponto de entrada local: <URL, porta, comando do binário ou ambiente/emulador local>
 # - Contrato público (se API/CLI): <URL de contrato/OpenAPI ou comando --help>
-# - Meios de interação por provedor:
-#     - <provedor-1>: <meio operacional seguro verificado — ex.: navegador/plugin nativo, controle nativo de interface, MCP configurado ou ferramenta de superfície/dispositivo/HTTP/CLI>
-#     - <provedor-2>: <meio operacional seguro verificado>
+# - Meios de interação e nível efetivo de isolamento por provedor:
+#     - <provedor-1>: <meio operacional seguro verificado — ex.: navegador/plugin nativo, controle nativo de interface, MCP configurado ou ferramenta de superfície/dispositivo/HTTP/CLI> · isolamento: <técnico + contextual + contratual | contextual + contratual>
+#     - <provedor-2>: <meio operacional seguro verificado> · isolamento: <técnico + contextual + contratual | contextual + contratual>
 # - Preparação e restauração de estado: <como preparar estado limpo, descartável ou restaurável antes do QA e restaurar ao estado inicial ao final>
 # - Perfis ou dados locais de teste: <contas ou perfis descartáveis não sensíveis, se aplicável>
 # - Interferências conhecidas de build: <ex.: sobreposições visuais de desenvolvimento no build local, se houver>
