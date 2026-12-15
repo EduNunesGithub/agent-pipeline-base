@@ -1,19 +1,22 @@
 # Adaptador para Claude Code
 
+Para: Orquestrador na adoção · Quando ler: ao configurar ou revisar `.claude/` no projeto destino (`ADOCAO.md › Etapa 4 · Configuração de modelos e esforços por provedor`).
+
 Copie e adapte os arquivos desta pasta para `.claude/` na raiz do projeto destino quando o projeto usar Claude Code.
 
 ## Checklist obrigatório na adoção
 
-1. **Verifique a documentação atual do Claude Code** para confirmar os campos de frontmatter suportados em `.claude/agents/*.md` e os nomes válidos de modelos e esforços da versão em uso.
-2. **Preencha os modelos reais** nos 5 arquivos de `.claude/agents/` substituindo os placeholders (`<modelo-rapido>`, `<modelo-padrao>`, `<modelo-avancado>`, `<modelo-revisor>`, `<modelo-qa>`) e ajustando `effort` conforme acordado com o humano na sondagem.
+1. **Consulte a documentação oficial vigente do Claude Code** (e a ajuda da CLI instalada) para confirmar os campos de frontmatter suportados em `.claude/agents/*.md`, os nomes válidos de modelos e níveis de esforço, o nome exato da chave de configuração para desativar memória automática, a sintaxe de regras em `permissions.deny` e os nomes exatos das ferramentas de escrita.
+2. **Preencha modelos e esforços acordados** nos 5 arquivos de `.claude/agents/`, substituindo `<modelo-...>` e `<esforco-...>` conforme alinhado com o humano e registrado em `ia/fatos.md › Provedores configurados`.
 3. **Mantenha `.claude/settings.json` livre de fricção:**
-   - preserve `"autoMemoryEnabled": false` para que decisões duradouras fiquem no repositório, nunca em memória opaca de sessão;
-   - **nunca** adicione regras `Edit(...)` em `permissions.ask` — a proteção de caminhos sensíveis segue `ia/protecao.md`;
-   - mantenha em `permissions.deny` apenas comandos destrutivos ou irreversíveis.
-4. **Revisor somente leitura:** mantenha `disallowedTools: [Edit, Write, NotebookEdit]` em `.claude/agents/revisor.md`, sem allowlist rígida em `tools` (para herdar ferramentas nativas como `PowerShell` no Windows e `LSP`). Os 3 executores também omitem `tools` para herdar o conjunto completo da sessão.
-5. **QA caixa-preta com leitura de `ia/qa.md` e via operacional ativa:**
-   - Sonde primeiro capacidades nativas já disponíveis no Claude Code (navegador/plugin nativo, controle de interface/computador ou MCP já configurado) antes de propor ferramentas extras.
-   - Mantenha `.claude/agents/qa.md` sem allowlist rígida em `tools` e apenas com `disallowedTools: [Edit, Write, NotebookEdit]` contra mutação acidental do repositório — garantindo acesso livre a `Read` (para ler a fonte única `ia/qa.md` e capturas próprias) e a qualquer ferramenta necessária para operar a aplicação real. O Véu Caixa-Preta é garantido contratualmente por `ia/qa.md`.
-   - Não fixe no corpo do adaptador instruções exclusivas de ferramenta externa que possam divergir de `ia/fatos.md`, e confirme na prática a leitura de `ia/qa.md` e a operação viva mínima do `qa` antes de concluir a adoção.
-6. **Monorepos:** crie `CLAUDE.md` contendo apenas `@AGENTS.md` na raiz e em cada subdiretório que possua `AGENTS.md` local (o Claude Code carrega `CLAUDE.md` de subdiretórios sob demanda ao tocar arquivos daquele escopo).
-7. **Paridade entre ferramentas:** se o projeto também usar `.codex/` ou `.agents/`, preserve os mesmos 5 agentes e capacidade operacional verificada para o `qa`, conforme `ADOCAO.md` e `ia/manutencao.md`.
+   - desative a memória automática (confirmando na documentação oficial vigente o nome exato da chave `autoMemoryEnabled`) para que decisões duradouras fiquem no repositório, nunca em memória opaca de sessão;
+   - nunca adicione prompts interativos para edição de arquivos na configuração de permissões — a proteção de caminhos sensíveis segue `ia/protecao.md`;
+   - substitua o placeholder de `permissions.deny` pelas regras da sintaxe vigente bloqueando apenas comandos Git destrutivos (como push forçado, reset destrutivo e limpeza forçada do working tree) nos shells utilizados no ambiente.
+4. **Mantenha o `revisor` somente leitura:** em `.claude/agents/revisor.md`, substitua o placeholder de `disallowedTools` pelos nomes exatos das ferramentas de escrita confirmados na documentação oficial vigente, omitindo `tools` para herdar o conjunto restante da sessão. Os 3 implementadores também omitem `tools` para herdar o conjunto completo da sessão.
+5. **Configure o `qa` caixa-preta com via operacional ativa:**
+   - Sonde primeiro capacidades nativas já disponíveis no Claude Code (navegador, controle de interface ou servidor de ferramentas já configurado) antes de propor ferramentas extras.
+   - Em `.claude/agents/qa.md`, omita `tools` e mantenha em `disallowedTools` apenas as ferramentas de escrita confirmadas na documentação oficial vigente contra mutação acidental do repositório — garantindo leitura da fonte única `ia/qa.md` (e capturas próprias) e operação da aplicação real. O Véu Caixa-Preta é garantido contratualmente por `ia/qa.md`.
+   - Nunca fixe no corpo do adaptador instruções exclusivas de ferramenta externa que possam divergir de `ia/fatos.md › Ambiente de QA`.
+   - Confirme na prática a leitura de `ia/qa.md` e uma operação viva mínima antes de concluir a adoção.
+6. **Monorepos:** crie `CLAUDE.md` contendo apenas `@AGENTS.md` na raiz e em cada subdiretório que possua `AGENTS.md` local.
+7. **Delegação externa e paridade:** quando acionado a partir de outro provedor, siga `ia/delegacao-externa.md`. Se o projeto também adotar `.codex/` ou `.agents/`, mantenha paridade dos 5 subagentes e da capacidade operacional do `qa` conforme `ADOCAO.md` e `ia/manutencao.md › 3. Organização, coesão e paridade entre adaptadores`.

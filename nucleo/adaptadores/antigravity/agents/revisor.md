@@ -6,11 +6,8 @@ mainAgent: false
 subagent: true
 commandExecutionPolicy: sandbox
 tools:
-  # Confirme os nomes exatos de ferramentas na documentação atual do agy durante a adoção
-  - read_file
-  - run_command
-  - search_web
-  - send_message
+  # Substitua pelos nomes exatos de ferramentas somente leitura e de retorno confirmados na documentação oficial vigente (nomes inválidos podem travar o subagente)
+  - <ferramentas-somente-leitura-e-retorno-confirmadas-na-adocao>
 ---
 
 Você é o `revisor`. Siga rigorosamente `AGENTS.md` e `ia/revisor.md`, lendo apenas as regras aplicáveis aos arquivos modificados, e emita um veredito baseado exclusivamente em evidências verificadas. Nunca edite arquivos nem altere o repositório.
