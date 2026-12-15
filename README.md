@@ -1,22 +1,75 @@
-# Astra · Desenvolvimento com agentes
+# Base de Pipeline para Agentes de IA
 
-Delegue uma mudança na conversa em que já trabalha. Escolha a equipe uma vez por conversa. O coordenador acompanha a entrega até a verificação na aplicação real e devolve o resultado com as evidências que importam.
+Catálogo-fonte para estruturar e manter a disciplina de engenharia de agentes de IA em projetos de software, sem microgerenciamento, sem inchaço de contexto e respeitando o idioma de cada stack.
 
-**Comece por [Adoção](ADOCAO.md).** Este repositório é um catálogo. Mantenha-o fora do projeto e leve apenas o que o projeto usa.
+Este repositório não é copiado às cegas para o projeto destino. Ao apontá-lo para um agente de IA, ele segue `ADOCAO.md` e gera no destino apenas o núcleo e as regras aplicáveis àquele projeto.
 
-> Adote esta base em [destino]. Siga ADOCAO.md, preserve o trabalho existente e combine comigo os modelos e esforços antes de configurar os papéis.
+---
 
-## Como uma entrega funciona
+## Modos de uso
 
-- **Coordenador** — delimita a tarefa, prepara o ambiente e verifica o aceite e a restauração.
-- **Executor** — decide a arquitetura dentro das regras, implementa e testa.
-- **Revisor** — avalia a mudança de forma independente e fundamenta o parecer.
-- **QA** — opera a versão entregue como usuário ou consumidor e relata o que observou.
+- **Adoção genérica:** para qualquer linguagem ou stack fora de `templates/`. A IA conduz a sondagem em múltipla escolha, consulta a documentação oficial vigente da stack e gera regras, checagens e estrutura próprias usando `templates/` como norte de rigor.
+- **Adoção por templates (ou composta):** para TypeScript, monorepos TS, Next.js Web, React Native/Expo Mobile e NestJS Backend. A IA compõe o núcleo com as camadas aplicáveis, reavalia cada convenção contra a documentação oficial das versões adotadas e adapta tudo antes de gravar arquivos.
 
-A [entrada](nucleo/AGENTS.md) encaminha ao [fluxo](nucleo/ia/fluxo.md). A [seleção de equipe](nucleo/ia/equipe.md) vale para Claude Code, Codex e Gemini pelo Antigravity. A [configuração](PROVEDORES.md) explica os limites das assinaturas, do terminal e do isolamento.
+---
 
-## O que se combina
+## Estrutura do repositório
 
-O [catálogo técnico](templates/README.md) conserva as convenções de engenharia de `agent-pipeline-base`, revisão `426b3d8`. TypeScript, monorepo, NestJS, Next.js e React Native entram por necessidade. O núcleo atende também a outras linguagens com regras locais.
+```text
+agent-pipeline-base/
+├── .gitattributes             # Normalização LF para evitar conflitos de formato
+├── README.md                  # Este guia
+├── ADOCAO.md                  # Protocolo de adoção (sondagem, pesquisa, modelos e materialização)
+├── nucleo/                    # Camada 0: agnóstica de linguagem, stack e provedor
+│   ├── AGENTS.md              # Governança global sempre carregada e roteamento por gatilho
+│   ├── CLAUDE.md              # Importação `@AGENTS.md` para Claude Code
+│   ├── README-pipeline.md     # Guia humano da pasta `ia/` no destino
+│   ├── fluxo.md               # Ciclo de trabalho do Orquestrador
+│   ├── delegacao-externa.md   # Protocolo sob gatilho para delegar a outros provedores
+│   ├── implementador.md       # Contrato e autonomia do Implementador
+│   ├── revisor.md             # Contrato caixa-branca anti-viés do Revisor
+│   ├── revisao.md             # Mecânica de revisão (snapshots, até 5 ciclos, anti-oscilação)
+│   ├── qa.md                  # Fonte única do contrato caixa-preta do QA (cego ao código)
+│   ├── validacao-qa.md        # Protocolo do Orquestrador para QA vivo (Charter cego, até 3 ciclos)
+│   ├── protecao.md            # Proteção de caminhos sensíveis sem fricção de prompts
+│   ├── manutencao.md          # Congelamento da pipeline, escada de remédios e escrita limpa
+│   ├── principios-universais.md
+│   ├── modelos/               # Modelos iniciais de fatos, mapa, pendências e subescopos
+│   └── adaptadores/           # Moldes base para Claude Code, Codex e Antigravity
+└── templates/                 # Camadas 1 e 2: bases componíveis e norte de qualidade
+    ├── README.md              # Regras de composição e cláusula de senso crítico vivo
+    ├── ecossistemas/
+    │   ├── typescript/        # Tipagem estrita, configs em `.ts`, lint, formato, Knip e Zod
+    │   └── monorepo-ts/       # Workspaces, fronteiras entre apps/pacotes e contexto isolado
+    └── stacks/
+        ├── nextjs-web/        # Next.js App Router, React, TanStack, Zod e visual Web
+        ├── react-native-mobile/ # Expo, New Architecture, Expo Router, TanStack e visual Mobile
+        └── nestjs-backend/    # NestJS modular por domínio, Fastify, Drizzle, Zod e Vitest
+```
 
-Tudo que opera no destino é Markdown ou configuração nativa. Não há serviço em segundo plano. Uma sessão externa só trabalha enquanto a origem puder executar e acompanhar o CLI autorizado.
+---
+
+## Como adotar em um projeto
+
+1. Abra uma sessão do agente de IA no repositório destino (novo ou existente).
+2. Aponte o caminho ou URL deste repositório e peça para seguir `ADOCAO.md`.
+3. Responda à sondagem em múltipla escolha (produto, stacks, qualidade, provedores, modelos e esforços).
+4. Aprove o plano proposto antes da criação ou alteração de arquivos no destino.
+
+Exemplo de pedido inicial:
+
+```text
+Adote a pipeline de <caminho-ou-url-de-agent-pipeline-base> neste projeto.
+Leia ADOCAO.md primeiro e conduza a sondagem comigo antes de criar ou alterar arquivos.
+```
+
+---
+
+## Pilares arquiteturais
+
+- **Autonomia real do implementador:** o orquestrador define objetivo, escopo, critérios verificáveis e invariantes, sem ditar lista fechada de arquivos nem desenho interno. Execução sequencial com três níveis (`executor-rapido`, `executor-padrao`, `executor-avancado`).
+- **Delegação entre provedores sem acoplamento:** qualquer papel (implementador, revisor ou QA) pode rodar no provedor da sessão ou em outro provedor adotado (Claude Code, Codex, Antigravity) pelos mecanismos oficiais vigentes, consultados na hora do uso sem fixar comandos, flags, modelos ou versões na pipeline.
+- **Alinhamento estruturado com o humano:** toda pergunta do orquestrador usa múltipla escolha com opções e recomendação explícita. Antes de iniciar trabalho no repositório, o orquestrador alinha provedores e modelos da conversa.
+- **Revisão caixa-branca convergente:** portão determinístico verde antes do revisor, leitura fora do diff, auto-refutação obrigatória, direito de contestação fundamentada e teto de 5 ciclos com triagem após o ciclo 2.
+- **Validação caixa-preta viva (QA Sênior):** subagente independente em contexto limpo, regido pela fonte única `ia/qa.md` e por Charter em linguagem de produto. Opera a aplicação rodando, separa cobertura de lacunas (`Parcial.`), preserva interrupções (`Interrompido:`), respeita teto de 3 ciclos com trava anti-ping-pong e transforma defeitos confirmados em testes de regressão.
+- **Proteção sem fricção e contexto mínimo:** caminhos protegidos via lista em `ia/fatos.md`, autorização explícita e Diff Gate; roteamento por gatilho; Mapa de Capacidades macro em 1 linha sem documentar código; pipeline congelada por padrão.

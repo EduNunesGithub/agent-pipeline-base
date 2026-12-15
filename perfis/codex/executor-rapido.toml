@@ -1,9 +1,0 @@
-name = "executor-rapido"
-description = "Ajuste local de baixo risco"
-model = "<modelo>"
-model_reasoning_effort = "<esforco>"
-developer_instructions = "Papel delegado executor-rapido. Siga somente ia/implementador.md e as leis da raiz. Não delegue nem selecione equipe."
-
-[features]
-memories = false
-request_permissions_tool = false

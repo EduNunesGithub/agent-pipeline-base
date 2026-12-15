@@ -1,0 +1,8 @@
+{
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "deny": [
+      "<regra-de-bloqueio-de-comando-destrutivo-confirmada-na-adocao>"
+    ]
+  }
+}

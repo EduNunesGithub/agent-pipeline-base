@@ -1,16 +1,18 @@
 # Ecossistema · Monorepo TypeScript
 
+Para: Orquestrador na adoção · Quando ler: ao adotar a pipeline em monorepos TypeScript com múltiplos aplicativos ou pacotes internos.
+
 Camada arquitetural componível para monorepos TypeScript combinando múltiplos aplicativos (como Mobile React Native e Backend NestJS, ou Web Next.js, Mobile e API) e pacotes internos compartilhados.
 
 ## Stack base recomendada (reavaliar na adoção)
 
-- **Gerenciador de workspaces** — `pnpm` com protocolo de workspace interno.
-- **Orquestrador de tarefas e cache** — Turborepo.
-- **Saneamento multi-workspace** — Knip configurado para workspaces.
+- **Gerenciador de workspaces:** `pnpm` com protocolo de workspace interno.
+- **Orquestrador de tarefas e cache:** Turborepo.
+- **Saneamento multi-workspace:** Knip configurado para workspaces.
 
-## Como organizar `ia/` no monorepo destino
+## Organização de `ia/` no monorepo destino
 
-Em vez de fundir regras de stacks diferentes em um único arquivo gigante, organize `ia/regras/` em **subpastas coesas por escopo** e particione o Mapa de Capacidades em `ia/mapas/`:
+Em vez de fundir regras de stacks diferentes num único arquivo extenso, organize `ia/regras/` em subpastas coesas por escopo e particione o Mapa de Capacidades em `ia/mapas/`:
 
 ```text
 ia/
@@ -24,10 +26,10 @@ ia/
     └── mobile/                  # Regras idiomáticas do mobile
 ```
 
-A árvore completa de diretórios do monorepo (`apps/`, `packages/` e escopos locais) está documentada diretamente na regra `MON-01` em `regras.md` para permanecer visível aos executores no projeto destino.
+A árvore completa de diretórios do monorepo (`apps/`, `packages/` e escopos locais) está documentada diretamente em `regras.md › MON-01` para permanecer visível aos implementadores no projeto destino.
 
-## Pontos para reavaliar na adoção
+## Pontos para reavaliar na sondagem de adoção
 
 - Confirmar quais aplicativos nascem agora e se existe necessidade real de pacotes compartilhados além de contratos e configurações de workspace.
-- Decidir a estratégia de compilação de cada pacote em `packages/*`: consumo direto da fonte TypeScript funciona bem para bundlers (Next.js e Expo/Metro), mas pacotes consumidos em runtime por Node/NestJS costumam exigir build explícito — confirme na documentação atual das versões escolhidas.
-- Conferir compatibilidade do `pnpm` com a versão atual do Expo/Metro (SDKs modernos suportam monorepos `pnpm` automaticamente, sem ajustes manuais no Metro).
+- Decidir a estratégia de compilação de cada pacote em `packages/*`: consumo direto da fonte TypeScript funciona bem para bundlers (Next.js e Expo/Metro), mas pacotes consumidos em runtime por Node/NestJS costumam exigir build explícito — confirme na documentação oficial vigente das versões escolhidas.
+- Conferir na documentação oficial vigente a compatibilidade do `pnpm` com o SDK do Expo/Metro adotado.

@@ -1,9 +1,0 @@
-name = "executor-padrao"
-description = "Entrega de escopo conhecido"
-model = "<modelo>"
-model_reasoning_effort = "<esforco>"
-developer_instructions = "Papel delegado executor-padrao. Siga somente ia/implementador.md e as leis da raiz. Não delegue nem selecione equipe."
-
-[features]
-memories = false
-request_permissions_tool = false

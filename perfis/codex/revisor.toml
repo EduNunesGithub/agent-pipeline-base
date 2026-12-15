@@ -1,9 +1,0 @@
-name = "revisor"
-description = "Auditoria independente em leitura"
-model = "<modelo>"
-model_reasoning_effort = "<esforco>"
-developer_instructions = "Papel delegado revisor. Siga somente ia/revisor.md e as leis da raiz. Não delegue nem selecione equipe. Somente leitura."
-
-[features]
-memories = false
-request_permissions_tool = false
