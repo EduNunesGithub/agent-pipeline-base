@@ -1,8 +1,8 @@
 # Regras de Interface, Tokens e Acessibilidade · Mobile
 
-Define princípios visuais e de acessibilidade nativos para React Native, independentes da biblioteca de estilização escolhida na sondagem.
+Para: Implementadores e Revisor · Quando ler: ao criar ou alterar componentes visuais, temas, estilos, animações ou acessibilidade no aplicativo mobile.
 
----
+Define princípios visuais e de acessibilidade nativos para React Native, independentes da biblioteca de estilização escolhida na sondagem.
 
 ### MOB-V01 · Tokens de tema e escalas visuais fechadas
 
@@ -16,9 +16,7 @@ Cores, tipografia, raios, sombras e espaçamentos vêm exclusivamente dos tokens
   - Linha fina técnica (`StyleSheet.hairlineWidth` ou `1px`), declarada nas escolhas da entrega.
 - **Verificação:** revisão independente.
 
-> **Por quê:** mantém consistência visual entre telas, facilita tema claro/escuro e elimina números mágicos espalhados pelo código.
-
----
+> Por quê: mantém consistência visual entre telas, facilita tema claro/escuro e elimina números mágicos espalhados pelo código.
 
 ### MOB-V02 · Acessibilidade nativa obrigatória e área tocável adequada
 
@@ -26,12 +24,14 @@ Todo controle interativo e elemento relevante declara propriedades nativas de ac
 
 - **Como aplicar:**
   - Propriedades nativas esperadas conforme o papel do elemento: `accessibilityRole`, `accessibilityLabel`, `accessibilityState` e `accessibilityHint` (quando agregar contexto real), com rótulos, erros, alertas nativos e descrições de acessibilidade em português do Brasil (`TS-07`).
-  - Garanta área mínima tocável equivalente a `44x44pt` (usando dimensões reais ou `hitSlop`).
+  - Garanta área mínima tocável equivalente a `44x44pt`.
+- **Área tocável maior que o visual:**
+  - O tamanho visual do controle segue o design, mesmo abaixo de `44pt` (como controles de `40pt`). Nunca aumente o visual só para atingir a área mínima.
+  - Complete a diferença com `hitSlop`, sem alterar layout nem espaçamentos do design.
+  - No Android, o toque fora dos limites do pai não chega ao filho: a área expandida precisa caber dentro do contêiner pai.
 - **Verificação:** testes com Testing Library consultando por role/label e revisão independente.
 
-> **Por quê:** garante usabilidade real com VoiceOver e TalkBack e evita controles pequenos difíceis de acionar com o toque.
-
----
+> Por quê: garante usabilidade real com VoiceOver e TalkBack e ergonomia de toque sem distorcer as proporções do design.
 
 ### MOB-V03 · Estado nunca comunicado apenas por cor
 
@@ -41,9 +41,7 @@ Estados visuais da interface sempre combinam cor com outro sinal perceptível (c
   - Estados como selecionado, ativo, desabilitado, erro, sucesso e alerta.
 - **Verificação:** revisão independente.
 
-> **Por quê:** pessoas com daltonismo ou usando o aparelho sob luz solar forte precisam distinguir estados com segurança.
-
----
+> Por quê: pessoas com daltonismo ou usando o aparelho sob luz solar forte precisam distinguir estados com segurança.
 
 ### MOB-V04 · Consistência na estilização escolhida e animações na UI thread
 
@@ -54,9 +52,7 @@ Siga exclusivamente a biblioteca de estilização definida na sondagem de adoç�
   - Construa animações e gestos com `react-native-reanimated` e `react-native-gesture-handler`, respeitando a preferência do sistema por movimento reduzido (`useReducedMotion`).
 - **Verificação:** validação de QA em emulador/dispositivo (quando disponível) e revisão independente.
 
-> **Por quê:** misturar estratégias de estilo fragmenta o design system, e animações na UI thread garantem fluidez nativa sem travar a thread JavaScript.
-
----
+> Por quê: misturar estratégias de estilo fragmenta o design system, e animações na UI thread garantem fluidez nativa sem travar a thread JavaScript.
 
 ### MOB-V05 · Classes Tailwind inline compostas com `twMerge`
 
@@ -71,12 +67,13 @@ Em projetos que adotam estilização baseada em Tailwind (`Uniwind` ou `NativeWi
     - constantes ou mapas de classes Tailwind declarados antes do componente e variáveis locais intermediárias de `className` antes do `return`;
     - concatenação manual com template literals, operador `+` ou `.join()`;
     - montagem dinâmica de nomes parciais de classe (como `` `bg-${color}` ``), que impede o scanner estático do Tailwind/Uniwind de gerar o estilo em tempo de build.
-  - **Tokens customizados no Tailwind v4:** quando o tema em CSS declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens e registre-a no plugin de ordenação Tailwind, se ativo.
+  - **Tokens customizados no tema:** quando o tema em CSS da versão instalada do Tailwind declarar tokens fora das escalas padrão, centralize uma instância configurada com `extendTailwindMerge` em `src/shared/utils/` para garantir resolução real de conflitos entre esses tokens.
+  - **Ordenação automática (`prettier-plugin-tailwindcss`):** configure o plugin no Prettier conforme a documentação oficial vigente da versão instalada do Tailwind — apontando `tailwindStylesheet` para o CSS global do tema (quando baseado em CSS), registrando `twMerge` (ou o wrapper em `src/shared/utils/`) em `tailwindFunctions` e listando em `tailwindAttributes` os atributos `*ClassName` customizados da biblioteca (como `contentContainerClassName`).
 - **Exceções:**
   - Quando um primitivo de design system combinar múltiplas dimensões simultâneas de variantes a ponto de comprometer a leitura inline, avalie com o humano uma estratégia dedicada de variantes (`MOB-B01`) em vez de espalhar constantes soltas.
-- **Verificação:** plugin oficial de ordenação Tailwind (quando configurado) e revisão independente.
+- **Verificação:** `prettier-plugin-tailwindcss` no Prettier e revisão independente.
 
-> **Por quê:** `Uniwind` e `NativeWind` não deduplicam classes conflitantes pela ordem na string; manter as classes inline com `twMerge` preserva a localidade visual junto ao elemento, o autocomplete da IDE, a ordenação automática e a precedência previsível de overrides.
+> Por quê: `Uniwind` e `NativeWind` não deduplicam classes conflitantes pela ordem na string; manter as classes inline com `twMerge` preserva a localidade visual junto ao elemento, o autocomplete da IDE, a ordenação automática e a precedência previsível de overrides.
 
 ```tsx
 <Pressable

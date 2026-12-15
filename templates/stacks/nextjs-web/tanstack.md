@@ -1,8 +1,8 @@
 # Regras · Ecossistema TanStack (Web)
 
-Define onde e como usar bibliotecas TanStack no frontend Web, garantindo ganho técnico real sem forçar bibliotecas onde o React ou o Next.js já resolvem melhor.
+Para: Implementadores e Revisor · Quando ler: ao trabalhar com consultas remotas, formulários, tabelas ou utilitários TanStack no aplicativo Web.
 
----
+Define onde e como usar bibliotecas TanStack no frontend Web, garantindo ganho técnico real sem forçar bibliotecas onde o React ou o Next.js já resolvem melhor.
 
 ### TSK-01 · TanStack Query apenas para dado vivo no cliente
 
@@ -18,9 +18,7 @@ Use TanStack Query somente quando o dado precisa continuar vivo e reagir no clie
   - **Fonte única:** nunca copie resultados de consulta para estado local ou store (`RCT-03`).
 - **Verificação:** testes de fluxo e revisão independente.
 
-> **Por quê:** um `QueryClient` compartilhado no servidor vaza dados entre usuários, e usar cache no cliente para dado estático adiciona complexidade sem ganho real.
-
----
+> Por quê: um `QueryClient` compartilhado no servidor vaza dados entre usuários, e usar cache no cliente para dado estático adiciona complexidade sem ganho real.
 
 ### TSK-02 · Chaves e opções centralizadas em fábrica dedicada
 
@@ -30,7 +28,7 @@ Cada consulta remota é definida uma única vez em uma fábrica no módulo de qu
   - Exporte funções construtoras usando `queryOptions` com chaves tipadas e estáveis.
 - **Verificação:** checagem de tipos e revisão independente.
 
-> **Por quê:** chaves repetidas manualmente divergem com facilidade e fazem invalidações falharem em silêncio após mutações.
+> Por quê: chaves repetidas manualmente divergem com facilidade e fazem invalidações falharem em silêncio após mutações.
 
 ```ts
 import { queryOptions } from '@tanstack/react-query';
@@ -42,8 +40,6 @@ export const userQueryOptions = (userId: string) =>
   });
 ```
 
----
-
 ### TSK-03 · TanStack Form com Zod como fonte única cliente-servidor
 
 Formulários interativos usam TanStack Form validando diretamente contra o schema Zod (via suporte nativo a Standard Schema). O schema aplicado no formulário do cliente é exatamente o mesmo aplicado no servidor ou vindo do pacote de contratos compartilhados.
@@ -54,9 +50,7 @@ Formulários interativos usam TanStack Form validando diretamente contra o schem
   - Campos simples de filtro ou busca sincronizados diretamente na URL sem ciclo de submissão e validação estruturada.
 - **Verificação:** testes de formulário, testes de entrada no servidor e revisão independente.
 
-> **Por quê:** validação no cliente é ergonomia e validação no servidor é garantia de segurança; uma única fonte impede que os dois lados aceitem ou recusem dados diferentes.
-
----
+> Por quê: validação no cliente é ergonomia e validação no servidor é garantia de segurança; uma única fonte impede que os dois lados aceitem ou recusem dados diferentes.
 
 ### TSK-04 · Demais pacotes TanStack apenas sob demanda real
 
@@ -68,4 +62,4 @@ Adote pacotes complementares do ecossistema TanStack apenas quando houver comple
   - **TanStack Store / TanStack Pacer:** estado global reativo complexo ou controle fino de fila, debounce e throttle quando recursos nativos do React não bastarem.
 - **Verificação:** revisão independente (`WEB-B02`).
 
-> **Por quê:** evita superengenharia em tabelas simples ou estados locais triviais que o React resolve nativamente.
+> Por quê: evita superengenharia em tabelas simples ou estados locais triviais que o React resolve nativamente.

@@ -1,8 +1,8 @@
 # Regras de Arquitetura · Mobile (React Native + Expo)
 
-Define organização idiomática, ciclo de vida mobile, desempenho de listas, tratamento de plataforma e segurança local em aplicativos Expo e React Native.
+Para: Implementadores e Revisor · Quando ler: toda alteração em rotas, telas, componentes, hooks, listas, configs ou segurança local do aplicativo mobile.
 
----
+Define organização idiomática, ciclo de vida mobile, desempenho de listas, tratamento de plataforma e segurança local em aplicativos Expo e React Native.
 
 ### MOB-01 · Rotas finas no Expo Router, domínio em features e uma unidade por pasta
 
@@ -37,7 +37,7 @@ Arquivos dentro da pasta de rotas do Expo Router apenas declaram navegação, la
   - Recursos estáticos de dados (como JSON embutido) e dublês/fixtures auxiliares de teste em `testing/`.
 - **Verificação:** revisão independente.
 
-> **Por quê:** o Expo Router trata todo arquivo em `app/` como rota; combinar features por domínio com pastas canônicas por papel e uma unidade por pasta impede que agentes espalhem hooks, contextos e utilitários em locais arbitrários e mantém implementação, subcomponentes e testes sempre coesos.
+> Por quê: o Expo Router trata todo arquivo em `app/` como rota; combinar features por domínio com pastas canônicas por papel e uma unidade por pasta impede que agentes espalhem hooks, contextos e utilitários em locais arbitrários e mantém implementação, subcomponentes e testes sempre coesos.
 
 ```text
 apps/mobile/
@@ -84,8 +84,6 @@ apps/mobile/
         └── env/                         # Validação de variáveis de ambiente
 ```
 
----
-
 ### MOB-02 · Lógica fora das telas e efeitos nativos em hooks próprios
 
 Telas e componentes visuais apenas compõem interface e conectam eventos. Toda regra de negócio sai para funções puras testáveis sem renderizar, e todo efeito de ciclo de vida, assinatura nativa ou estado coordenado mora em um hook nomeado próprio.
@@ -97,9 +95,7 @@ Telas e componentes visuais apenas compõem interface e conectam eventos. Toda r
   - Expressões simples sobre dados prontos e estado local trivial (`useState`) exclusivo de um único componente.
 - **Verificação:** testes unitários da lógica pura e revisão independente.
 
-> **Por quê:** listeners nativos e lógica soltos em telas provocam vazamentos de assinatura, re-renderizações custosas em aparelhos reais e dificuldade para testar.
-
----
+> Por quê: listeners nativos e lógica soltos em telas provocam vazamentos de assinatura, re-renderizações custosas em aparelhos reais e dificuldade para testar.
 
 ### MOB-03 · Listas dinâmicas sempre virtualizadas
 
@@ -112,9 +108,7 @@ Coleções dinâmicas ou de tamanho potencialmente variável usam exclusivamente
   - Listas curtas e estritamente finitas (como poucas opções fixas de menu ou formulário).
 - **Verificação:** revisão independente.
 
-> **Por quê:** renderizar toda a lista de uma vez em um `ScrollView` consome memória nativa em excesso e derruba a fluidez em aparelhos intermediários.
-
----
+> Por quê: renderizar toda a lista de uma vez em um `ScrollView` consome memória nativa em excesso e derruba a fluidez em aparelhos intermediários.
 
 ### MOB-04 · Áreas seguras, teclado e diferenças entre iOS e Android tratados explicitamente
 
@@ -125,9 +119,7 @@ Toda tela respeita áreas seguras do dispositivo, comportamento de teclado em fo
   - Quando a diferença entre plataformas for extensa, separe a implementação em arquivos específicos de plataforma (`.ios.tsx` e `.android.tsx`) em vez de empilhar condicionais complexas.
 - **Verificação:** validação de QA em iOS e Android (ou parecer `Parcial.` / pendência quando o ambiente não dispuser de emulador) e revisão independente.
 
-> **Por quê:** dimensões fixas quebram em dispositivos com entalhes, barras gestuais do Android ou teclados com sugestões.
-
----
+> Por quê: dimensões fixas quebram em dispositivos com entalhes, barras gestuais do Android ou teclados com sugestões.
 
 ### MOB-05 · Configurações em TypeScript respeitando exceções reais do Expo
 
@@ -140,9 +132,7 @@ Use arquivos de configuração em TypeScript sempre que o SDK adotado oferecer s
   - **Exceção real do Babel:** só crie `babel.config.js` quando o projeto usar plugins customizados que realmente exijam configuração própria.
 - **Verificação:** inicialização do Expo/Metro e revisão independente.
 
-> **Por quê:** evita que um arquivo `.js` antigo anule silenciosamente o `.ts` e elimina arquivos de configuração desnecessários quando o preset padrão do Expo já atende.
-
----
+> Por quê: evita que um arquivo `.js` antigo anule silenciosamente o `.ts` e elimina arquivos de configuração desnecessários quando o preset padrão do Expo já atende.
 
 ### MOB-06 · Segredos exclusivamente em armazenamento criptografado do sistema
 
@@ -153,9 +143,7 @@ Credenciais e dados sensíveis do usuário nunca são gravados em armazenamento 
   - **Armazenamento rápido (`react-native-mmkv`):** apenas preferências de interface e cache não sensível.
 - **Verificação:** revisão independente de segurança.
 
-> **Por quê:** armazenamento plano pode ser extraído em backups ou dispositivos comprometidos.
-
----
+> Por quê: armazenamento plano pode ser extraído em backups ou dispositivos comprometidos.
 
 ### MOB-07 · Deep links, parâmetros de rota e storage local validados com Zod
 
@@ -167,9 +155,7 @@ Todo dado recebido por canais externos do dispositivo ou recuperado do armazenam
   - Payloads de notificações push e registros lidos do armazenamento local.
 - **Verificação:** testes com entradas malformadas e revisão independente.
 
-> **Por quê:** links externos e dados persistidos por versões antigas do aplicativo são fronteiras não confiáveis e causam crashes após atualizações.
-
----
+> Por quê: links externos e dados persistidos por versões antigas do aplicativo são fronteiras não confiáveis e causam crashes após atualizações.
 
 ### MOB-08 · Condicionais e marcação visual inline no JSX
 
@@ -189,4 +175,4 @@ Mantenha verificações condicionais de exibição e blocos de marcação direta
   - Condição composta ou valor derivado reutilizado em múltiplos pontos do mesmo componente (por exemplo, `isSelected` aplicado em acessibilidade, ícone e estilo), quando repetir a expressão prejudicaria a leitura.
 - **Verificação:** revisão independente.
 
-> **Por quê:** manter cada condição colada ao elemento que ela controla permite entender de imediato por que um trecho aparece, muda ou desaparece — sem precisar saltar entre variáveis soltas no topo do componente para juntar as peças.
+> Por quê: manter cada condição colada ao elemento que ela controla permite entender de imediato por que um trecho aparece, muda ou desaparece sem saltar entre variáveis soltas no topo do componente.

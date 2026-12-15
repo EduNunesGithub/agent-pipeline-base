@@ -1,10 +1,12 @@
 # Stack · Backend (NestJS)
 
-Template especializado para APIs e serviços backend em **NestJS** com arquitetura **modular por domínio**, **Fastify**, **Drizzle ORM**, **Zod** nas fronteiras e **Vitest com SWC** — todos os defaults reavaliáveis na sondagem de adoção.
+Para: Orquestrador na adoção · Quando ler: ao adotar a pipeline em APIs ou serviços backend com NestJS.
+
+Template especializado para APIs e serviços backend em NestJS com arquitetura modular por domínio, Fastify, Drizzle ORM, Zod nas fronteiras e Vitest com SWC — todos os padrões reavaliáveis na sondagem de adoção.
 
 Componha sempre com `nucleo/` e `templates/ecossistemas/typescript/` (além de `templates/ecossistemas/monorepo-ts/` quando fizer parte de um monorepo).
 
-**Sem TanStack no backend:** bibliotecas TanStack são voltadas a clientes reativos e **não** fazem parte desta stack.
+**Sem TanStack no backend:** bibliotecas TanStack são voltadas a clientes reativos e não fazem parte desta stack.
 
 ## Arquivos deste template
 
@@ -18,6 +20,6 @@ NestJS utiliza módulos por domínio com sufixos explícitos de papel — nunca 
 
 ## Pontos para reavaliar na sondagem de adoção
 
-- **Versão do NestJS e integração com Zod:** confirmar se o projeto adota suporte nativo a Standard Schema ou `nestjs-zod` (com `createZodDto` e `ZodValidationPipe`), e se exige geração automática de OpenAPI/Swagger a partir dos schemas Zod.
-- **Adapter HTTP e ORM:** validar se **Fastify** e **Drizzle ORM** atendem ao projeto ou se há requisito específico que justifique Express ou Prisma.
+- **Versão do NestJS e integração com Zod:** confirmar na documentação oficial vigente se a versão instalada oferece suporte nativo a Standard Schema ou utiliza `nestjs-zod` (com `createZodDto` e `ZodValidationPipe`), e se exige geração automática de OpenAPI/Swagger a partir dos schemas Zod.
+- **Adapter HTTP e ORM:** validar se Fastify e Drizzle ORM atendem ao projeto ou se há requisito específico que justifique Express ou Prisma.
 - **Autenticação, filas e observabilidade:** decidir na sondagem a estratégia de autenticação, filas ou cache (como Redis/BullMQ) e logging estruturado.

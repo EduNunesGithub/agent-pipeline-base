@@ -1,8 +1,8 @@
 # Regras de Ferramentas e Qualidade · TypeScript
 
-Define como configurar lint, formatação, saneamento de código morto e containers locais no ecossistema TypeScript, priorizando garantias determinísticas sobre regras em texto.
+Para: Implementadores e Revisor · Quando ler: ao configurar ou alterar ESLint, Prettier, Knip ou containerização Docker.
 
----
+Define como configurar lint, formatação, saneamento de código morto e containers locais no ecossistema TypeScript, priorizando garantias determinísticas sobre regras em texto.
 
 ### FER-01 · ESLint puramente composicional com regras customizadas isoladas
 
@@ -14,7 +14,7 @@ O arquivo principal de configuração do ESLint apenas importa e compõe configu
   - Em monorepos, centralize as presets e regras customizadas no pacote compartilhado de lint.
 - **Verificação:** execução do lint e revisão independente.
 
-> **Por quê:** manter o arquivo raiz puramente composicional impede que ele se torne monolítico e dá endereço claro para cada regra customizada.
+> Por quê: manter o arquivo raiz puramente composicional impede que ele se torne monolítico e dá endereço claro para cada regra customizada.
 
 ```text
 eslint.config.ts
@@ -25,32 +25,26 @@ eslint-rules/
     └── index.ts
 ```
 
----
-
 ### FER-02 · Perfectionist alfabético ativo
 
-Ative o plugin Perfectionist com a configuração oficial recomendada de ordenação alfabética para conferir e corrigir automaticamente a regra `TS-05`.
+Ative o plugin Perfectionist com a configuração oficial recomendada de ordenação alfabética para conferir e corrigir automaticamente `TS-05`.
 
 - **Como aplicar:**
-  - Utilize a preset `recommended-alphabetical` do plugin Perfectionist na composição do ESLint.
+  - Utilize a preset `recommended-alphabetical` do plugin Perfectionist na composição do ESLint (confirmando o nome da preset na documentação oficial vigente da versão instalada).
 - **Verificação:** execução do ESLint nas checagens obrigatórias.
 
-> **Por quê:** delegar ordenação alfabética a uma ferramenta determinística economiza contexto na revisão e garante consistência automática.
-
----
+> Por quê: delegar ordenação alfabética a uma ferramenta determinística economiza contexto na revisão e garante consistência automática.
 
 ### FER-03 · Apenas presets oficiais recomendadas das tecnologias adotadas
 
-Fora o Perfectionist e os módulos locais em `eslint-rules/`, ative exclusivamente as configurações oficialmente recomendadas pela documentação de cada tecnologia realmente instalada no projeto.
+Fora o Perfectionist e os módulos locais em `eslint-rules/`, ative exclusivamente as configurações oficialmente recomendadas pela documentação vigente de cada tecnologia realmente instalada no projeto.
 
 - **Como aplicar:**
   - A configuração recomendada entra junto com a tecnologia e sai se a tecnologia for removida.
-  - Quando uma biblioteca oferecer múltiplas presets, adote a recomendada pela documentação atual.
+  - Quando uma biblioteca oferecer múltiplas presets, adote a recomendada pela documentação oficial vigente.
 - **Verificação:** revisão ao alterar dependências ou configurações de lint.
 
-> **Por quê:** acompanhar as presets oficiais evita manter listas manuais extensas de regras individuais que entram em conflito ou ficam obsoletas.
-
----
+> Por quê: acompanhar presets oficiais evita manter listas manuais extensas de regras individuais que entram em conflito ou ficam obsoletas.
 
 ### FER-04 · Prettier para formatação e Knip para saneamento contínuo
 
@@ -64,9 +58,7 @@ Delegue toda formatação de código ao Prettier e o rastreamento de arquivos mo
   - Inclua o Knip nas checagens completas de `ia/fatos.md`.
 - **Verificação:** execução de Prettier e Knip nas checagens completas.
 
-> **Por quê:** Prettier elimina debates de formatação e Knip impede que o repositório acumule código morto e pacotes esquecidos conforme cresce.
-
----
+> Por quê: Prettier elimina debates de formatação e Knip impede que o repositório acumule código morto e pacotes esquecidos conforme cresce.
 
 ### FER-05 · Recursos Docker identificados e isolados por projeto
 
@@ -79,4 +71,4 @@ Todo recurso de containerização do projeto leva o nome do projeto como prefixo
   - Publique portas no host por variável de ambiente com valor padrão dedicado, evitando colisões com portas padrão de banco, cache e servidor local (como `5432`, `6379` e `3000`).
 - **Verificação:** revisão de arquivos de containerização.
 
-> **Por quê:** impede conflitos de porta e mistura acidental de volumes quando vários projetos rodam na mesma máquina.
+> Por quê: impede conflitos de porta e mistura acidental de volumes quando vários projetos rodam na mesma máquina.

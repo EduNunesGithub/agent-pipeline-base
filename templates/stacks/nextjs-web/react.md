@@ -1,8 +1,8 @@
 # Regras · React e Organização de Unidades Web
 
-Define organização idiomática de componentes, extração de lógica e controle rigoroso de estado e efeitos no frontend Web.
+Para: Implementadores e Revisor · Quando ler: toda alteração em componentes, hooks, contextos, domínio ou utilitários do aplicativo Web.
 
----
+Define organização idiomática de componentes, extração de lógica e controle rigoroso de estado e efeitos no frontend Web.
 
 ### RCT-01 · Uma unidade por pasta e um componente por arquivo
 
@@ -37,7 +37,7 @@ Fora das rotas finas do Next.js em `src/app/`, todo código autoral organiza-se 
   - Recursos estáticos de dados (como JSON embutido) e dublês/fixtures auxiliares de teste em `testing/`.
 - **Verificação:** regra de estrutura/lint (quando configurada) e revisão independente.
 
-> **Por quê:** combinar features por domínio com subpastas canônicas por papel e uma unidade por pasta dá endereço previsível a cada artefato, impede que agentes espalhem hooks, contextos e utilitários em locais arbitrários e mantém implementação, subcomponentes e testes sempre coesos.
+> Por quê: combinar features por domínio com subpastas canônicas por papel e uma unidade por pasta dá endereço previsível a cada artefato, impede que agentes espalhem hooks, contextos e utilitários em locais arbitrários e mantém implementação, subcomponentes e testes sempre coesos.
 
 ```text
 src/
@@ -80,8 +80,6 @@ src/
     └── env/                             # Validação de variáveis de ambiente
 ```
 
----
-
 ### RCT-02 · Lógica fora de arquivos de interface
 
 Arquivos de interface apenas compõem marcação e conectam eventos e estados. Toda lógica que pode ser testada sem renderizar a interface deve ser extraída para uma unidade pura própria em `domain/` (ou `shared/utils/` no segundo uso real) com teste unitário.
@@ -96,9 +94,7 @@ Arquivos de interface apenas compõem marcação e conectam eventos e estados. T
   - ramificações puramente visuais de aparência.
 - **Verificação:** testes unitários da lógica extraída e revisão independente.
 
-> **Por quê:** lógica presa em componentes exige renderização para testar, dificulta reuso e oculta o comportamento real da tela.
-
----
+> Por quê: lógica presa em componentes exige renderização para testar, dificulta reuso e oculta o comportamento real da tela.
 
 ### RCT-03 · Estado mínimo e fonte única
 
@@ -110,9 +106,7 @@ O estado local do React guarda somente o que não pode ser derivado de dados já
   - Nunca copie dados retornados por bibliotecas de busca remota ou formulário para estado local duplicado.
 - **Verificação:** revisão independente.
 
-> **Por quê:** cópias sincronizadas manualmente geram renderizações desnecessárias e divergências sutis na interface.
-
----
+> Por quê: cópias sincronizadas manualmente geram renderizações desnecessárias e divergências sutis na interface.
 
 ### RCT-04 · Efeitos colaterais e estado coordenado em hooks próprios
 
@@ -130,9 +124,7 @@ Componentes visuais não invocam diretamente hooks de efeito colateral, assinatu
   - Estado simples (`useState`) e manipuladores exclusivos de um único componente podem permanecer nele.
 - **Verificação:** regra customizada do ESLint e revisão independente.
 
-> **Por quê:** efeitos soltos são a principal fonte de bugs de ciclo de vida; encapsulados em hooks nomeados, ganham intenção explícita e podem ser testados isoladamente.
-
----
+> Por quê: efeitos soltos são a principal fonte de bugs de ciclo de vida; encapsulados em hooks nomeados, ganham intenção explícita e podem ser testados isoladamente.
 
 ### RCT-05 · Condicionais e marcação visual inline no JSX
 
@@ -152,4 +144,4 @@ Mantenha verificações condicionais de exibição e blocos de marcação direta
   - Condição composta ou valor derivado reutilizado em múltiplos pontos do mesmo componente (por exemplo, `isSelected` aplicado em acessibilidade, ícone e estilo), quando repetir a expressão prejudicaria a leitura.
 - **Verificação:** revisão independente.
 
-> **Por quê:** manter cada condição colada ao elemento que ela controla permite entender de imediato por que um trecho aparece, muda ou desaparece — sem precisar saltar entre variáveis soltas no topo do componente para juntar as peças.
+> Por quê: manter cada condição colada ao elemento que ela controla permite entender de imediato por que um trecho aparece, muda ou desaparece sem saltar entre variáveis soltas no topo do componente.

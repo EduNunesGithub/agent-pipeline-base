@@ -1,8 +1,8 @@
 # Regras de Código · TypeScript
 
-Complementa os princípios universais para projetos e pacotes escritos em TypeScript. Quando uma regra daqui endurece uma regra universal (como a proibição estrita de comentários), ela a **substitui** no projeto destino.
+Para: Implementadores e Revisor · Quando ler: toda alteração em código ou configuração TypeScript.
 
----
+Complementa os princípios universais para projetos e pacotes escritos em TypeScript. Quando uma regra desta camada endurece uma regra universal (como a proibição estrita de comentários), ela a substitui no projeto destino.
 
 ### TS-01 · Tipagem estrita sem escapes silenciosos
 
@@ -19,17 +19,15 @@ Mantenha a verificação de tipos no modo estrito e proíba escapes que desligam
     - `@ts-expect-error` sem justificativa concreta de bug externo em biblioteca;
     - conversões forçadas com `as` para contornar tipos incompatíveis.
 - **Exceções:**
-  - Estreitamento de tipo após validação real em tempo de execução (como parsing via Zod ou *type guard* verificado).
+  - Estreitamento de tipo após validação real em tempo de execução (parsing via Zod ou type guard verificado).
   - Uso de `as const` para inferência de tipos literais.
 - **Verificação:** checagem de tipos e regras do `typescript-eslint`.
 
-> **Por quê:** escapes de tipo anulam a principal barreira estática contra defeitos em tempo de execução e escondem quebras durante refatorações.
-
----
+> Por quê: escapes de tipo anulam a principal barreira estática contra defeitos em tempo de execução e escondem quebras durante refatorações.
 
 ### TS-02 · Configurações em TypeScript por padrão
 
-Todo arquivo de configuração executável usa extensão TypeScript. É proibido criar configurações em JavaScript para ferramentas cuja versão instalada suporta TypeScript.
+Todo arquivo de configuração executável usa extensão TypeScript. Nunca crie configurações em JavaScript para ferramentas cuja versão instalada suporta TypeScript.
 
 - **Quando se aplica:**
   - Configurações de qualidade e testes:
@@ -39,13 +37,11 @@ Todo arquivo de configuração executável usa extensão TypeScript. É proibido
     - `knip.ts`
   - Configurações de framework e bundler cuja versão instalada ofereça suporte nativo a TypeScript.
 - **Exceções:**
-  - Ferramentas cuja documentação oficial da versão instalada exige formato estático (arquivos JSON puros como `tsconfig.json`) ou JavaScript obrigatório (detalhado na camada da stack adotada, quando houver).
+  - Ferramentas cuja documentação oficial vigente exige formato estático (arquivos JSON puros como `tsconfig.json`) ou JavaScript obrigatório (detalhado na camada da stack adotada, quando houver).
   - Quando uma ferramenta aceitar apenas JavaScript, prefira `.mjs` sobre `.js`, salvo se exigir CommonJS.
 - **Verificação:** checagem estática de extensões de configuração e revisão independente.
 
-> **Por quê:** agentes costumam criar arquivos JavaScript por hábito antigo, perdendo validação de tipos, autocomplete e consistência no ecossistema TypeScript.
-
----
+> Por quê: configurações em JavaScript perdem validação de tipos, autocomplete e consistência no ecossistema TypeScript.
 
 ### TS-03 · Exportação padrão por constante tipada em configurações
 
@@ -54,7 +50,7 @@ Em arquivos de configuração e módulos de regras customizadas, a exportação 
 - **Quando se aplica:** arquivos de configuração na raiz ou em pacotes e módulos locais de regras de lint.
 - **Verificação:** checagem de tipos e revisão independente.
 
-> **Por quê:** dar nome e tipo explícito à constante garante verificação estática completa das opções da ferramenta e padroniza todas as configurações.
+> Por quê: nomear e tipar explicitamente a constante garante verificação estática completa das opções da ferramenta e padroniza todas as configurações.
 
 ```ts
 import type { KnipConfig } from 'knip';
@@ -67,26 +63,22 @@ const config: KnipConfig = {
 export default config;
 ```
 
----
-
 ### TS-04 · Imports obrigatórios por alias sem caminhos relativos
 
-Toda importação interna usa obrigatoriamente o alias configurado no aplicativo ou o nome oficial do pacote interno no workspace. Qualquer importação relativa (`./` ou `../`) é estritamente proibida.
+Toda importação interna usa obrigatoriamente o alias configurado no aplicativo ou o nome oficial do pacote interno no workspace. Qualquer importação relativa (`./` ou `../`) é proibida.
 
 - **Quando se aplica:**
   - Importações e reexportações estáticas (`import`, `export ... from`);
   - Importações e reexportações somente de tipo (`import type`, `export type ... from`);
   - Carregamentos dinâmicos (`import()`).
 - **Como aplicar:**
-  - **Obrigatório:** alias local configurado no `tsconfig.json` (ex.: `@/features/auth`, `@/modules/billing/billing.service`) ou nome oficial do pacote interno no workspace (ex.: `@repo/contracts`).
+  - **Obrigatório:** alias local configurado no `tsconfig.json` (por exemplo, `@/features/auth`, `@/modules/billing/billing.service`) ou nome oficial do pacote interno no workspace (por exemplo, `@repo/contracts`).
   - **Proibido:** qualquer caminho relativo, tanto subindo diretórios (`../...`) quanto referenciando arquivos na mesma pasta ou em subpastas (`./...`).
 - **Exceções:**
   - Pacotes externos (sempre importados pelo nome oficial do pacote).
 - **Verificação:** regra do ESLint bloqueando caminhos relativos (`./*` e `../*`) e checagem de tipos.
 
-> **Por quê:** aliases obrigatórios eliminam caminhos frágeis, tornam a origem de cada módulo inequívoca e permitem reorganizar pastas sem reescrever imports.
-
----
+> Por quê: aliases obrigatórios eliminam caminhos frágeis, tornam a origem de cada módulo inequívoca e permitem reorganizar pastas sem reescrever imports.
 
 ### TS-05 · Ordem alfabética em elementos sem ordem semântica
 
@@ -102,13 +94,11 @@ Ordene alfabeticamente todo elemento cuja posição não altera o comportamento 
   - Ordem determinada por ferramenta oficial (como ordenação de classes do Tailwind).
 - **Verificação:** ESLint com Perfectionist alfabético e revisão independente.
 
-> **Por quê:** uma ordem única elimina escolhas arbitrárias, acelera a leitura e reduz ruído desnecessário nos diffs.
-
----
+> Por quê: uma ordem única elimina escolhas arbitrárias, acelera a leitura e reduz ruído nos diffs.
 
 ### TS-06 · Zero comentários no código
 
-Não escreva comentários de nenhum tipo em código autoral. Esta regra substitui `U-05` ao adotar a camada TypeScript.
+Nunca escreva comentários de nenhum tipo em código autoral. Esta regra substitui `U-05` ao adotar a camada TypeScript.
 
 - **Quando se aplica:**
   - Comentários de linha e de bloco;
@@ -118,9 +108,7 @@ Não escreva comentários de nenhum tipo em código autoral. Esta regra substitu
   - Diretivas estritamente exigidas por ferramenta ou compilador quando não houver alternativa via configuração, sem jamais suprimir regras de qualidade.
 - **Verificação:** regra customizada do ESLint e revisão independente.
 
-> **Por quê:** nomes expressivos, tipos precisos e funções pequenas explicam o código sem gerar texto paralelo que envelhece e mente.
-
----
+> Por quê: nomes expressivos, tipos precisos e funções pequenas explicam o código sem gerar texto paralelo que envelhece e diverge da implementação.
 
 ### TS-07 · Arquivos em kebab-case e separação clara de idiomas
 
@@ -134,9 +122,7 @@ Arquivos e pastas autorais usam exclusivamente letras minúsculas separadas por 
   - Nomes impostos por ferramenta, framework ou contrato externo (como `README.md`, `AGENTS.md`, `Dockerfile` ou chaves de APIs de terceiros).
 - **Verificação:** regra de nomenclatura no linter e revisão independente.
 
-> **Por quê:** `kebab-case` evita conflitos entre sistemas de arquivos com sensibilidade diferente a maiúsculas, e um idioma por destino impede vocabulário misturado.
-
----
+> Por quê: `kebab-case` evita conflitos entre sistemas de arquivos com sensibilidade diferente a maiúsculas, e um idioma por destino impede vocabulário misturado.
 
 ### TS-08 · Contratos e validação com Zod como fonte única
 
@@ -144,10 +130,10 @@ Quando Zod for adotado no projeto, valide entradas externas com schemas Zod e de
 
 - **Como aplicar:**
   - **Derivação de tipos:** use os utilitários de inferência e composição do Zod (`z.infer`, `z.input`, `z.output`, `pick`, `omit`, `extend`).
-  - **APIs da versão instalada:** consulte a documentação da versão em uso; no Zod v4, prefira formatos de topo, o parâmetro unificado de erro e os formatadores dedicados em vez de APIs legadas.
+  - **APIs da versão instalada:** consulte a documentação oficial vigente da versão em uso no projeto, preferindo os formatos de topo, o parâmetro unificado de erro e os formatadores atuais em vez de APIs legadas ou descontinuadas.
 - **Verificação:** checagem de tipos e revisão independente.
 
-> **Por quê:** um único schema valida em tempo de execução e gera o tipo estático, eliminando divergências silenciosas entre validação e tipagem.
+> Por quê: um único schema valida em tempo de execução e gera o tipo estático, eliminando divergências silenciosas entre validação e tipagem.
 
 ```ts
 import { z } from 'zod';
