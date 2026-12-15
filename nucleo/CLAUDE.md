@@ -1,3 +1,3 @@
 @AGENTS.md
 
-<!-- Importa AGENTS.md no Claude Code; não acrescente regras aqui. -->
+<!-- Importa AGENTS.md no Claude Code; mantenha todas as regras exclusivamente em AGENTS.md e ia/. -->

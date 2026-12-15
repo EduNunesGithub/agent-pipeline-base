@@ -1,5 +1,7 @@
 # Pendências Fora de Escopo
 
+Para: Orquestrador · Quando ler: ao registrar itens fora do escopo na entrega ou revisar pendências abertas.
+
 Nada listado aqui entra automaticamente em uma tarefa até que o humano peça ou que o escopo do pedido cubra o assunto.
 
 - **Entra aqui:** defeito grave ou risco real confirmado fora do escopo (inclusive itens de `De passagem:` da revisão e `Observações:` do QA); proposta de mudança na pipeline aguardando decisão do humano; ponto de parada de uma entrega `Parcial.`; migração de dívida solicitada para depois.
